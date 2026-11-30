@@ -34,7 +34,7 @@ This folder is the `deeso/deeso.github.io` repo. GitHub Pages serves the `master
 ./publish.sh "Update site"
 ```
 
-The script adds a version tag to the CSS and JS links, so visitors get fresh files instead of cached ones, and then it commits and pushes.
+The script adds a version tag to the CSS and JS links, so visitors get fresh files instead of cached ones, and regenerates `sitemap.xml` and `robots.txt` (via `make-sitemap.sh`), and then it commits and pushes.
 
 ## Blog archive
 
