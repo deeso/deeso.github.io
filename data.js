@@ -8,7 +8,7 @@ window.SITE = {
   name: "Adam Pridgen",
   title: "Security Leadership & Engineering · PhD, CISSP",
   location: "",
-  photo: "assets/profile.jpg",       // add an image here; initials show until then
+  photo: "assets/avatar.svg",        // profile image; initials show if it fails to load
   cv: "",                            // e.g. "assets/cv.pdf" once you add a public CV
 
   links: [
