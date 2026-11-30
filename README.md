@@ -12,17 +12,24 @@ Change your text in **`data.js`**. The page builds itself from that file.
 - `projects`: each project's `tags` become the filter buttons.
 - `githubUser`: optional. Set it to show your latest public repos, loaded live from the GitHub API.
 
+## Pages
+
+- `index.html`: the home page (about, experience, projects, patents, contact)
+- `opportunities.html`: the "Work with me" page. Its text comes from `connect` in `data.js`.
+
 ## Preview locally
 
 Run `python3 -m http.server 8765` in this folder, then open http://localhost:8765. You can also double-click `index.html`, but the archive links only work through a server.
 
 ## Publishing
 
-This folder is the `deeso/deeso.github.io` repo. GitHub Pages serves the `master` branch root at https://deeso.github.io. To update the site, edit `data.js`, then commit and push:
+This folder is the `deeso/deeso.github.io` repo. GitHub Pages serves the `master` branch root at https://deeso.github.io. To update the site, edit `data.js`, then run:
 
 ```bash
-git add -A && git commit -m "Update site" && git push
+./publish.sh "Update site"
 ```
+
+The script adds a version tag to the CSS and JS links, so visitors get fresh files instead of cached ones, and then it commits and pushes.
 
 ## Blog archive
 
