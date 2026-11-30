@@ -93,6 +93,21 @@
   }
   renderProjects();
 
+  // ---- Patents ----
+  const patents = S.patents || [];
+  if (patents.length) {
+    $("patent-grid").innerHTML = patents.map((p) => `
+      <article class="card">
+        <h3>${esc(p.title)}</h3>
+        <div class="card-meta">${esc(p.number)}${p.granted ? " · granted " + esc(p.granted) : ""}${p.assignee ? " · " + esc(p.assignee) : ""}</div>
+        <p>${esc(p.summary)}</p>
+        ${p.url ? `<div class="card-links"><a href="${esc(p.url)}" target="_blank" rel="noopener">View patent →</a></div>` : ""}
+      </article>`).join("");
+  } else {
+    $("patents").remove();
+    document.querySelector('a[href="#patents"]')?.remove();
+  }
+
   // ---- Live GitHub repos (optional) ----
   if (S.githubUser) {
     fetch(`https://api.github.com/users/${encodeURIComponent(S.githubUser)}/repos?sort=updated&per_page=30`)

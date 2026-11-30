@@ -100,6 +100,26 @@ window.SITE = {
     { degree: "B.S., Electrical Engineering", school: "University of Texas", year: "" }
   ],
 
+  // Patents (public records). Shown in their own section.
+  patents: [
+    {
+      title: "Preventing data leakage via version control systems",
+      number: "US 11,003,790 B2",
+      granted: "2021",
+      assignee: "Cisco Technology, Inc.",
+      summary: "Detects and prevents leakage of an organization's data through external version control services by tying outgoing traffic to the person and account behind it.",
+      url: "https://patents.google.com/patent/US11003790B2/en"
+    },
+    {
+      title: "System for coordinating distributed website analysis",
+      number: "US 11,019,083 B2",
+      granted: "2021",
+      assignee: "Cisco Technology, Inc.",
+      summary: "Coordinates many network devices to query a domain and combines their reports to decide whether the domain is malicious.",
+      url: "https://patents.google.com/patent/US11019083B2/en"
+    }
+  ],
+
   // Project cards. Tags power the filter buttons. "demo" is the link shown.
   projects: [
     {
