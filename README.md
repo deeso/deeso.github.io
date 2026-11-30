@@ -16,6 +16,7 @@ Change your text in **`data.js`**. The page builds itself from that file.
 
 - `index.html`: a minimal home page (name, title, `intro`, links to the other pages)
 - `work.html`: work history: about, skills, experience, education, patents, projects
+- `papers.html`: research papers, policy work and theses, from `papers` in `data.js`
 - `books.html`: reading lists, loaded live from the gists in `booklists` in `data.js`. Edit the gist and the page updates within about 5 minutes, no commit needed.
 - `opportunities.html`: the "Work with me" page. Its text comes from `connect` in `data.js`.
 

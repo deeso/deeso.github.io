@@ -123,6 +123,101 @@ window.SITE = {
     }
   ],
 
+  // Papers for papers.html, newest first. "kind" groups them on the page.
+  papers: [
+    {
+      kind: "Peer-reviewed", year: "2017",
+      title: "Picking up the trash: Exploiting generational GC for memory analysis",
+      authors: "Adam Pridgen, Simson Garfinkel, Dan Wallach",
+      venue: "DFRWS EU 2017 · Digital Investigation 20, S20–S28",
+      links: [
+        { label: "Paper", url: "https://doi.org/10.1016/j.diin.2017.01.002" },
+        { label: "Talk", url: "https://dfrws.org/presentation/picking-up-the-trash-exploiting-generational-gc-for-memory-analysis/" }
+      ]
+    },
+    {
+      kind: "Peer-reviewed", year: "2017",
+      title: "Present but Unreachable: Reducing Persistent Latent Secrets in HotSpot JVM",
+      authors: "Adam Pridgen, Simson Garfinkel, Dan Wallach",
+      venue: "50th Hawaii International Conference on System Sciences (HICSS)",
+      award: "Best Paper, Software Assurance track",
+      links: [{ label: "Paper", url: "https://scholarspace.manoa.hawaii.edu/items/ee5dd0d2-5ec7-4bb7-83f5-d961d67250ee/full" }]
+    },
+    {
+      kind: "Peer-reviewed", year: "2013",
+      title: "The Velocity of Censorship: High-Fidelity Detection of Microblog Post Deletions",
+      authors: "Tao Zhu, David Phipps, Adam Pridgen, Jedidiah R. Crandall, Dan S. Wallach",
+      venue: "22nd USENIX Security Symposium",
+      links: [
+        { label: "Paper", url: "https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/zhu" },
+        { label: "arXiv", url: "https://arxiv.org/abs/1303.0597" }
+      ]
+    },
+    {
+      kind: "Peer-reviewed", year: "2013",
+      title: "Longitudinal Analysis of Android Ad Library Permissions",
+      authors: "Theodore Book, Adam Pridgen, Dan S. Wallach",
+      venue: "Mobile Security Technologies (MoST)",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/1303.0857" }]
+    },
+    {
+      kind: "Peer-reviewed", year: "2012",
+      title: "STAAF: Scaling Android Application Analysis with a Modular Framework",
+      authors: "Ryan W. Smith, Adam Pridgen",
+      venue: "45th Hawaii International Conference on System Sciences (HICSS)",
+      links: [{ label: "Paper", url: "https://doi.org/10.1109/HICSS.2012.543" }]
+    },
+    {
+      kind: "Peer-reviewed", year: "2006",
+      title: "SMASH: Modular Security for Mobile Agents",
+      authors: "Adam Pridgen, Christine Julien",
+      venue: "Software Engineering for Multi-Agent Systems V (LNCS)",
+      links: [{ label: "Paper", url: "https://doi.org/10.1007/978-3-540-73131-3_6" }]
+    },
+    {
+      kind: "Peer-reviewed", year: "2006",
+      title: "A Secure Modular Mobile Agent System",
+      authors: "Adam Pridgen, Christine Julien",
+      venue: "International Workshop on Software Engineering for Large-Scale Multi-Agent Systems (SELMAS)",
+      links: [{ label: "Paper", url: "https://doi.org/10.1145/1138063.1138076" }]
+    },
+    {
+      kind: "Peer-reviewed", year: "2006",
+      title: "Virtual Sensors: Abstracting Data from Physical Sensors",
+      authors: "Sanem Kabadayi, Adam Pridgen, Christine Julien",
+      venue: "International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)",
+      links: [{ label: "Paper", url: "https://doi.org/10.1109/WOWMOM.2006.115" }]
+    },
+    {
+      kind: "Preprints", year: "2012",
+      title: "Tracking and Quantifying Censorship on a Chinese Microblogging Site",
+      authors: "Tao Zhu, David Phipps, Adam Pridgen, Jedidiah R. Crandall, Dan S. Wallach",
+      venue: "arXiv preprint",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/1211.6166" }]
+    },
+    {
+      kind: "Policy", year: "2013",
+      title: "Cybersecurity Issues and Policy Options for the US Energy Industry",
+      authors: "",
+      venue: "Rice University's Baker Institute for Public Policy, policy report",
+      links: []
+    },
+    {
+      kind: "Theses", year: "2017",
+      title: "Exploiting Generational Garbage Collection: Using Data Remnants to Improve Memory Analysis and Digital Forensics",
+      authors: "Adam Pridgen",
+      venue: "Ph.D. dissertation, Rice University",
+      links: [{ label: "Slides", url: "https://www.sambuz.com/doc/exploiting-generational-garbage-collection-ppt-presentation-786196" }]
+    },
+    {
+      kind: "Theses", year: "2007",
+      title: "A Secure Mobile Agent Platform",
+      authors: "Adam Pridgen",
+      venue: "M.S. thesis, University of Texas at Austin",
+      links: []
+    }
+  ],
+
   // Project cards. Tags power the filter buttons. "demo" is the link shown.
   projects: [
     {

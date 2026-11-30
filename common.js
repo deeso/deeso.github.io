@@ -20,6 +20,7 @@
   const PAGES = [
     { href: "./", label: "Home" },
     { href: "work.html", label: "Work history" },
+    { href: "papers.html", label: "Papers" },
     { href: "books.html", label: "Books" },
     { href: "opportunities.html", label: "Work with me" },
     { href: "archive/", label: "Archive" }
