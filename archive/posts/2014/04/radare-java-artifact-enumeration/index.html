@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>dynamically shared objects</title>
+	<meta name="description" content="">
+	<meta name="author" content="adam pridgen">
+	<link rel="shortcut icon" type="image/png" href="https://deeso.github.io/archive/theme/images/icons/favicon.png">
+	<link rel="shortcut icon" type="image/x-icon" href="https://deeso.github.io/archive/images/favicon.ico">
+
+
+
+	<!-- HTML5 shim, for IE6-8 support of HTML elements -->
+	<!--[if lt IE 9]>
+		<script src="https://deeso.github.io/archive/theme/html5.js"></script>
+	<![endif]-->
+
+	<!-- Styles -->
+	<link href="https://deeso.github.io/archive/theme/bootstrap.min.css" rel="stylesheet">
+	<link href="https://deeso.github.io/archive/theme/local.css" rel="stylesheet">
+	<link href="https://deeso.github.io/archive/theme/pygments.css" rel="stylesheet">
+
+    <!-- Feeds -->
+<script type="text/javascript">
+	var disqus_identifier = "posts/2014/04/radare-java-artifact-enumeration/";
+	(function() {
+		var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+		dsq.src = 'http://dsocon.disqus.com/embed.js';
+		(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+	})();
+</script>
+</head>
+<body>
+<a href="https://github.com/deeso/"><img style="position: absolute; top: 39px; right: 0; border: 0;" src="http://s3.amazonaws.com/github/ribbons/forkme_right_white_ffffff.png" alt="Fork me on GitHub" /></a>
+	<div class="topbar">
+	  <div class="topbar-inner">
+		<div class="container-fluid">
+		  <a class="brand" href="https://deeso.github.io/archive/">dynamically shared objects</a>
+			<ul class="nav">
+					<li><a href="/archive/">Home</a></li>
+					<li><a href="/archive/pages/talks.html">Talks</a></li>
+					<li><a href="/archive/pages/slides.html">Slides</a></li>
+					<li ><a href="https://deeso.github.io/archive/category/development">Development</a></li>
+					<li class="active"><a href="https://deeso.github.io/archive/category/reverse-engineering">Reverse Engineering</a></li>
+			</ul>
+			<p class="pull-right"><a href="http://deeso.github.io/archives.html">[archives]</a> <a href="https://deeso.github.io/archive/tags.html">[tags]</a> <a href="https://deeso.github.io/archive/search.html">[search]</a> </p>
+		</div>
+	  </div>
+	</div>
+
+	<div class="container-fluid">
+	  <div class="sidebar">
+		<div class="well">
+                        <div class="social">
+			<h3>Links</h3>
+			<ul style="list-style: none;">
+				<li><a href="https://github.com/deeso">Github</a></li>
+				<li><a href="https://bitbucket.org/deeso">Bitbucket</a></li>
+				<li><a href="https://twitter.com/apridgen">Twitter</a></li>
+				<li><a href="https://linkedin.com/in/-dso-">Linkedin</a></li>
+			</ul>
+                        </div> 
+                        <div class="social">
+			<h3>Feeds</h3>
+			<ul style="list-style: none;">
+				<li><a href="feeds/all.atom.xml">All posts</a></li>
+			</ul>
+                        </div>
+		</div>
+	  </div>
+	  <div class="content">
+	<div class='article'>
+		<div class="page-header"><h1>Using Radare to Enumerate Artifacts in a Java Class File</h1></div>
+		<div class="well small"><a class="more" href="https://deeso.github.io/archive/posts/2014/04/radare-java-artifact-enumeration/">Sat 12 April 2014</a>
+by <a class="url fn" href="https://deeso.github.io/archive/author/adam-pridgen.html">Adam Pridgen </a>
+ in <a href="https://deeso.github.io/archive/category/reverse-engineering">Reverse Engineering</a>
+tags: <a href="https://deeso.github.io/archive/tag/radare/">radare</a> <a href="https://deeso.github.io/archive/tag/hacking/">hacking</a> <a href="https://deeso.github.io/archive/tag/reverse-engineering/">reverse engineering</a> <a href="https://deeso.github.io/archive/tag/java/">java</a> <a href="https://deeso.github.io/archive/tag/coding/">coding</a> <a href="https://deeso.github.io/archive/tag/frameworks/">frameworks</a> </div>
+		<div><h2>0. Introduction</h2>
+<p>In the last post, we explored loading Java class files and performing some of the 
+typical operations that one might expect a hex-editor to do.  The tasks shown included:</p>
+<ol>
+<li>loading data from a hexlified string and writing to a file</li>
+<li>direct file manipulation in a ZIP or JAR</li>
+<li>copy and pasting data </li>
+<li>extending the file size</li>
+</ol>
+<p>This post is going to go into alitte more detail about how to perform cursory static analysis of
+a class file.  Specifically, the topics are going to cover commands that print the prototypes for a class
+file, explore method and field information in the class file metadata, and then dig through the print
+out information related to the Constant Pool.  Before getting started, we are going to load up an
+example archive, and look at the output from the <strong>java summary</strong> command.  This command will show a 
+broad summary of the class file in question, which breaks down the number of entries in the major 
+section of the <strong>Constant Pool</strong>, <strong>Methods</strong>, <strong>Fields</strong>, etc.  This post is intended to be interactive
+so that you can learn by example, so be fore-warned it will likely be a little dry.</p>
+<div class="highlight"><pre><span></span># use radare to write our binary zip file from a string and then open up the first file entry in the zip file
+$ r2 -c &quot;wx 504b0304140000000800dd7c7f44195f7fd7f2020000ef0400003a001c0072657365617263685f646174612f6578706572696d656e742f6465636f6d70696c65722f64756d7065645f6a61725f6465632f632e636c617373555409000361d2395392c43e5375780b000104e803000004e8030000ad52cd4f135110ff3dbadb6dcb0205f9d002f2a5d8166c0501452ac216488ca02628849664b32c0b2ec2962c8b112f26c69b9ebce195c3269ef8484a2209dcfda35ce76df988c2d1cdbe79f37e33f3667ef3e6d7ef9fc7007a311142b38476091d126e49b82da1338232544610401517351188fc28221a41906b4154cbb88e6b5c34c868419d8c56d4cb68431d43209e9861e88c4fae68efb4f4aa662da7a71ddbb4968712972186faab1cf30a37e4952b23446ea014c18c6999ce30297a8abb3108d9c2a2c15035695ac6f3cdb505c37ea52dac1212992e6cdaba3161f28328dab3d57906b6c0202f1a3ac5289b4b4b864d371996ee5f115a361c65cb313618a21725bc58583174e72fa854155da653c51b9b567acddcd0d3cae8f4f840df987fb77dd9306e9d1ac2b96753fda9fed4e038dd4004584e461c8930042425c465a49026d4a4f5348c6edc95d0cbd07291bec472a260af69cef87bdd5877cc8245de1f186aaeea5d28a3affa5d93f1000f19ca9d42f68d668fdab6b645fd8b27f259fee603fc694badce266638f248c6309e50874ccb316c4a511bbfe271b8e76319f7d1c7298c32544c3b9afe764a5bf71f4202f12ccb676950049a31d00a73bea4c57810ed02181f2d92313a35d3ce6817938790f64861682419f441c90fae3d754d526a8ed61c2138770839b90fa588701115bbffc44528eee679dc171a6c5e4a6a1f5d992304e68e20527c245944f92142fbb8b78ddac66dc82e8493800bf1443840d72ec53451f6387aa8e45674d05e769e434025b2a4a711f4c8542621403c24f48c90963ddd3dcedfb7f852218110facfb83385cae4e57eac6151cf45f8008a0b472d6270ee580d0ca93961075373b1f9be5868fd07f9f5a0f405fcbe01edb4eed0ea8ebe74511bed745115ad76118966884454fff4edf5673035f71da179d5f58ed45c6cc73ba006e4d443648a185167d559d7fb5aea3a67b307d9a3a6339f0a952f9e11f0882ea10146f898c79f8c26c73fd04fd6360e04cf014284ff84f8a9a40b84a0aa8b521ac8dee44fd98d3f504b01021e03140000000800dd7c7f44195f7fd7f2020000ef0400003a0018000000000000000000a4810000000072657365617263685f646174612f6578706572696d656e742f6465636f6d70696c65722f64756d7065645f6a61725f6465632f632e636c617373555405000361d2395375780b000104e803000004e8030000504b0506000000000100010080000000660300000000&quot; -w example.zip
+
+[0x00000000]&gt; q
+
+$ r2 zip://example.zip::0
+[0x000002af]&gt;
+
+[0x00000312]&gt; java summary
+Summary for research_data/experiment/decompiler/dumped_jar_dec/c.class:
+        Size 0x0:
+        Constants (size: 0x275)Count: 69:
+        Methods (size: 0x24e)Count: 4:
+        Fields (size: 0x12)Count: 2:
+        Attributes (size: 0xa)Count: 1:
+        Interfaces (size: 0x2)Count: 0:
+</pre></div>
+
+
+<h2>Enumerating Information Method and Field Information in the Class File</h2>
+<p>Method and field information can quickly reveal what the class file does 
+by looking at typed fields, typed methods, and imports that the class file relies
+on.  This information can be used to assess what a function might be doing,
+what datatypes the parameters are, what references are used or methods are called,
+and even provide information related to exception handling.  More importantly,
+if the objective is to modify the class file, this exploratory information can 
+provide the appropriate offsets into the file so that those modifications can 
+be made.</p>
+<h3>Java Prototypes</h3>
+<p>In the below example, the second entry in the JAR file list is accessed, and 
+successfully recognized as a Java class file.  Rather than attempting to understand
+the disassembly, it always best to get the best overview.  Here, what we see 
+immediately is that the <strong>s</strong> class has a <strong>call</strong> method and then a <strong>tr_func</strong>.
+Both of which are interesting for further information.</p>
+<div class="highlight"><pre><span></span><span class="p">[</span><span class="mh">0x000002af</span><span class="p">]</span><span class="o">&gt;</span> <span class="n">java</span> <span class="n">prototypes</span> <span class="n">a</span>
+<span class="kn">import</span> <span class="nn">java.lang.Object</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">java.lang.String</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">c</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">sun.misc.BASE64Decoder</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">sun.misc.BASE64Encoder</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">a</span><span class="p">;</span>
+<span class="kn">import</span> <span class="nn">java.lang.NumberFormatException</span><span class="p">;</span>
+<span class="kn">import</span> <span class="p">[</span><span class="n">C</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">c</span> <span class="p">{</span> <span class="o">//</span> <span class="nd">@0x0000</span>
+
+    <span class="o">//</span> <span class="n">Fields</span> <span class="n">defined</span> <span class="ow">in</span> <span class="n">the</span> <span class="k">class</span>
+    <span class="nc">public</span> <span class="n">static</span> <span class="n">boolean</span> <span class="n">a</span><span class="p">;</span> <span class="o">//</span> <span class="nd">@0x0287</span>
+    <span class="n">private</span> <span class="n">static</span> <span class="n">final</span> <span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">String</span> <span class="n">z</span><span class="p">;</span> <span class="o">//</span> <span class="nd">@0x028f</span>
+
+    <span class="o">//</span> <span class="n">Methods</span> <span class="n">defined</span> <span class="ow">in</span> <span class="n">the</span> <span class="k">class</span>
+    <span class="nc">public</span> <span class="n">void</span> <span class="o">&lt;</span><span class="n">init</span><span class="o">&gt;</span><span class="p">();</span> <span class="o">//</span> <span class="nd">@0x0299</span>
+    <span class="n">public</span> <span class="n">static</span> <span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">String</span> <span class="n">a</span><span class="p">(</span><span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">String</span><span class="p">);</span> <span class="o">//</span> <span class="nd">@0x02c4</span>
+    <span class="n">public</span> <span class="n">static</span> <span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">String</span> <span class="n">b</span><span class="p">(</span><span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">String</span><span class="p">);</span> <span class="o">//</span> <span class="nd">@0x02fc</span>
+    <span class="n">static</span> <span class="n">void</span> <span class="o">&lt;</span><span class="n">clinit</span><span class="o">&gt;</span><span class="p">();</span> <span class="o">//</span> <span class="nd">@0x0395</span>
+<span class="p">}</span>
+<span class="p">[</span><span class="mh">0x000002af</span><span class="p">]</span><span class="o">&gt;</span>
+</pre></div>
+
+
+<h3>Java Method and Field Information</h3>
+<p>The <strong>java m_info</strong> and <strong>java f_info</strong> will dump a summary of structure
+and attribute information that is contained in the method or field definition.</p>
+<p>Below the file offset is set to <strong>0x312</strong>, and then the summary is printed.</p>
+<div class="highlight"><pre><span></span>[0x000002af]&gt; s 0x312; java m_info s
+Method Summary Information:
+        File offset: 0x00000299 Access Flags: 1
+        Name Index: 24 (&lt;init&gt;)
+        Descriptor Index: 19 (()V)
+        Access Flags: 0x01 (public)
+        Method Attributes Count: 1
+        Method Attributes:
+Code Attribute information:
+   Attribute Offset: 0x000002a1
+   Attribute Name Index: 26 (Code)
+   Attribute length: 29, Attribute Count: 1
+          Max Stack: 1
+          Max Locals: 1
+          Code Length: 5
+          Code At Offset: 0x000002af
+Code Attribute Exception table information:
+          Exception table length: 0
+          Implicit Method Stack Frame: 
+Stack Map Frame Information
+        Tag Value = 0x00 Name: ImplicitStackFrame
+        Offset: 0x00000000
+        Local Variable Count = 0x0000
+        Stack Items Count = 0x0000
+        Local Variables:
+        Stack Items:
+Code Attribute Attributes information:
+          Code Attribute Attributes count: 1
+Line Number Table Attribute information:
+   Attribute Offset: 0x000002b8
+   Attribute Name Index: 27 (LineNumberTable)
+   Attribute length: 6
+   Line Number Attribute offset: 0x000002c0
+   Line Number Attribute start_pc: 0
+   Line Number Attribute line_number: 7
+</pre></div>
+
+
+<p>Similarly, the field information can be printed with the <strong>java f_info s</strong></p>
+<div class="highlight"><pre><span></span>[0x000002af]&gt; java f_info s
+Field Summary Information:
+        File offset: 0x00000287 Access Flags: 9
+        Name Index: 40 (a)
+        Descriptor Index: 41 (Z)
+        Access Flags: 0x09 (public static)
+        Field Attributes Count: 0
+        Field Attributes:
+</pre></div>
+
+
+<h3>Enumerating References in the Code</h3>
+<p>Currently, the Java class analysis does not annotate the field, method, or call
+in the disassembler code.  This issue  due 
+to some current development for a new <em>variable analysis</em> and <em>code analysis</em> 
+data store.  However, it is still possible to print the references that appear
+in code using the <strong>java lcr</strong> command.  <strong>Note</strong>, prior to listing the code
+references, an analysis of all the functions will need to take place using the 
+<strong>af</strong> command.  After the method analysis is complete, the <strong>java lcr</strong>
+will walk the basic blocks in the methods, and determine if it uses an instruction
+that has a follow-on reference.  Typically, these instructions are read or write to 
+class fields, call methods, or read constant values from the Constant Pool.</p>
+<p>The results of this command will tell the analyst where the <em>address of the 
+reference</em>, <em>operation</em> (<strong>read</strong>, <strong>write</strong>, <strong>call</strong>), <em>type</em>, and 
+<em>type-specific</em> information (e.g. <strong>constant value</strong>, <strong>name</strong>, <strong>descriptor</strong>, 
+etc.).  Below is the output of the current class.</p>
+<div class="highlight"><pre><span></span><span class="cp">[</span><span class="mh">0x000002af</span><span class="cp">]</span><span class="o">&gt;</span> <span class="nt">af</span>
+<span class="nt">WARNING</span> <span class="nt">Analysis</span> <span class="nt">of</span> <span class="nt">sym</span><span class="p">.</span><span class="nc">00000312</span> <span class="nt">Incorrect</span><span class="o">:</span> <span class="nt">Code</span> <span class="nt">Length</span><span class="o">:</span> <span class="nt">0x2e</span><span class="o">,</span> <span class="nt">Function</span> <span class="nt">size</span> <span class="nt">reported</span> <span class="nt">0x2d</span>
+<span class="nt">Deadcode</span> <span class="nt">detected</span><span class="o">,</span> <span class="nt">setting</span> <span class="nt">code</span> <span class="nt">length</span> <span class="nt">to</span><span class="o">:</span> <span class="nt">0x2e</span>
+<span class="cp">[</span><span class="mh">0x000002af</span><span class="cp">]</span><span class="o">&gt;</span> <span class="nt">s</span> <span class="nt">0x2af</span><span class="o">;</span> <span class="nt">java</span> <span class="nt">lcr</span> <span class="err">`</span><span class="nt">s</span><span class="err">`</span>
+<span class="nt">0x2b0</span> <span class="nt">call</span> <span class="nt">special</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">java</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">Object</span><span class="o">.&lt;</span><span class="nt">init</span><span class="o">&gt;</span> <span class="o">()</span><span class="nt">V</span>
+<span class="cp">[</span><span class="mh">0x000002af</span><span class="cp">]</span><span class="o">&gt;</span> <span class="nt">s</span> <span class="nt">0x2da</span><span class="o">;</span> <span class="nt">java</span> <span class="nt">lcr</span> <span class="err">`</span><span class="nt">s</span><span class="err">`</span>
+<span class="nt">0x2de</span> <span class="nt">call</span> <span class="nt">special</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">sun</span><span class="o">/</span><span class="nt">misc</span><span class="o">/</span><span class="nt">BASE64Encoder</span><span class="o">.&lt;</span><span class="nt">init</span><span class="o">&gt;</span> <span class="o">()</span><span class="nt">V</span>
+<span class="nt">0x2e2</span> <span class="nt">read</span> <span class="nt">static</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FIELD</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">Ljava</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">String</span><span class="o">;</span> <span class="nt">c</span><span class="p">.</span><span class="nc">z</span>
+<span class="nt">0x2e5</span> <span class="nt">call</span> <span class="nt">virtual</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">java</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">String</span><span class="p">.</span><span class="nc">getBytes</span> <span class="o">(</span><span class="nt">Ljava</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">String</span><span class="o">;)</span><span class="cp">[</span><span class="nx">B</span>
+<span class="mh">0x2e8</span> <span class="nx">call</span> <span class="nx">virtual</span> <span class="k">type</span><span class="p">:</span> <span class="nx">FUNCTION</span> <span class="nx">info</span><span class="p">:</span> <span class="nx">sun</span><span class="p">/</span><span class="nx">misc</span><span class="p">/</span><span class="nx">BASE64Encoder.encode</span> <span class="p">(</span><span class="err">[</span><span class="nx">B</span><span class="p">)</span><span class="nx">Ljava</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nb">String</span><span class="p">;</span>
+<span class="err">[</span><span class="mh">0x000002da</span><span class="cp">]</span><span class="o">&gt;</span> <span class="nt">s</span> <span class="nt">0x312</span><span class="o">;</span> <span class="nt">java</span> <span class="nt">lcr</span> <span class="err">`</span><span class="nt">s</span><span class="err">`</span>
+<span class="nt">0x312</span> <span class="nt">read</span> <span class="nt">static</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FIELD</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">Z</span> <span class="nt">c</span><span class="p">.</span><span class="nc">a</span>
+<span class="nt">0x31e</span> <span class="nt">call</span> <span class="nt">special</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">sun</span><span class="o">/</span><span class="nt">misc</span><span class="o">/</span><span class="nt">BASE64Decoder</span><span class="o">.&lt;</span><span class="nt">init</span><span class="o">&gt;</span> <span class="o">()</span><span class="nt">V</span>
+<span class="nt">0x322</span> <span class="nt">call</span> <span class="nt">virtual</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">sun</span><span class="o">/</span><span class="nt">misc</span><span class="o">/</span><span class="nt">BASE64Decoder</span><span class="p">.</span><span class="nc">decodeBuffer</span> <span class="o">(</span><span class="nt">Ljava</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">String</span><span class="o">;)</span><span class="cp">[</span><span class="nx">B</span>
+<span class="mh">0x325</span> <span class="nx">call</span> <span class="nx">special</span> <span class="k">type</span><span class="p">:</span> <span class="nx">FUNCTION</span> <span class="nx">info</span><span class="p">:</span> <span class="nb">java</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nx">String.</span><span class="o">&lt;</span><span class="nx">init</span><span class="o">&gt;</span> <span class="p">(</span><span class="err">[</span><span class="nx">B</span><span class="p">)</span><span class="nx">V</span>
+<span class="mh">0x328</span> <span class="nx">read</span> <span class="nx">static</span> <span class="k">type</span><span class="p">:</span> <span class="nb">FIELD</span> <span class="nx">info</span><span class="p">:</span> <span class="nx">I</span> <span class="nx">a.i</span>
+<span class="mh">0x33c</span> <span class="nx">write</span> <span class="nx">static</span> <span class="k">type</span><span class="p">:</span> <span class="nb">FIELD</span> <span class="nx">info</span><span class="p">:</span> <span class="nx">Z</span> <span class="nx">c.a</span>
+<span class="err">[</span><span class="mh">0x00000312</span><span class="cp">]</span><span class="o">&gt;</span> <span class="nt">s</span> <span class="nt">0x3ab</span><span class="o">;</span> <span class="nt">java</span> <span class="nt">lcr</span> <span class="err">`</span><span class="nt">s</span><span class="err">`</span>
+<span class="nt">0x3ab</span> <span class="nt">read</span> <span class="nt">constant</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">String</span> <span class="nt">info</span><span class="o">:</span> <span class="err">&quot;\</span><span class="nt">x05rW</span>
+<span class="nt">0x3b9</span> <span class="nt">call</span> <span class="nt">virtual</span> <span class="nt">type</span><span class="o">:</span> <span class="nt">FUNCTION</span> <span class="nt">info</span><span class="o">:</span> <span class="nt">java</span><span class="o">/</span><span class="nt">lang</span><span class="o">/</span><span class="nt">String</span><span class="p">.</span><span class="nc">toCharArray</span> <span class="o">()</span><span class="cp">[</span><span class="nx">C</span>
+<span class="mh">0x41c</span> <span class="nx">call</span> <span class="nx">special</span> <span class="k">type</span><span class="p">:</span> <span class="nx">FUNCTION</span> <span class="nx">info</span><span class="p">:</span> <span class="nb">java</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nx">String.</span><span class="o">&lt;</span><span class="nx">init</span><span class="o">&gt;</span> <span class="p">(</span><span class="err">[</span><span class="nx">C</span><span class="p">)</span><span class="nx">V</span>
+<span class="mh">0x41f</span> <span class="nx">call</span> <span class="nx">virtual</span> <span class="k">type</span><span class="p">:</span> <span class="nx">FUNCTION</span> <span class="nx">info</span><span class="p">:</span> <span class="nb">java</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nx">String.intern</span> <span class="p">()</span><span class="nx">Ljava</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nb">String</span><span class="p">;</span>
+<span class="mh">0x3b2</span> <span class="nx">write</span> <span class="nx">static</span> <span class="k">type</span><span class="p">:</span> <span class="nb">FIELD</span> <span class="nx">info</span><span class="p">:</span> <span class="nx">Ljava</span><span class="p">/</span><span class="nx">lang</span><span class="p">/</span><span class="nb">String</span><span class="p">;</span> <span class="nx">c.z</span>
+</pre></div>
+
+
+<h3>Looking at a Method Exception Handling Table</h3>
+<p>On some occassions, an analyst might be interested in looking at the 
+exception handler table for a particular method.  This table basically
+holds the span of code covered by an exception with <strong>start</strong> and <strong>end</strong>, 
+and then has a pointer to the code that will handle the exception.  The
+exception is specified with a reference back into the Constant Pool.</p>
+<div class="highlight"><pre><span></span>[0x00000312]&gt; java exc 0x312
+ Exception table for b (2 entries) @ 0x312:
+        Catch Type: 49, java/lang/NumberFormatException @ 0x348
+                Start PC: (0x1c) 0x32e @ 0x342
+                End PC: (0x28) 0x33a 0x344
+                Handler PC: (0x28) 0x33a 0x346
+        Catch Type: 49, java/lang/NumberFormatException @ 0x350
+                Start PC: (0x4) 0x316 @ 0x34a
+                End PC: (0x20) 0x332 0x34c
+                Handler PC: (0x23) 0x335 0x34e
+</pre></div>
+
+
+<h3>Java Constant Pool</h3>
+<p>One of the major benefits of Java is the separation of code and data.  There are
+several different sections in the the Java class file which include the class 
+information.  One of the most important sections is the Constant Pool.<br>
+The <strong>java resolve_cp</strong> will give us the power to print all the information 
+related to a specific entry, dump all the objects, or print information related
+to its address or type.  The most information intensive command switch is 
+<strong>java resolv_cp d</strong>, which dumps the entire contents of the Constant Pool.</p>
+<div class="highlight"><pre><span></span>[0x000002af]&gt; java resolve_cp d
+String ConstantPool Type (1)    Offset: 0x0000000a  String Index = 29
+ClassRef ConstantPool Type (2)  Offset: 0x0000000d  Name Index = 34
+ClassRef ConstantPool Type (3)  Offset: 0x00000010  Name Index = 35
+ClassRef ConstantPool Type (4)  Offset: 0x00000013  Name Index = 36
+ClassRef ConstantPool Type (5)  Offset: 0x00000016  Name Index = 37
+ClassRef ConstantPool Type (6)  Offset: 0x00000019  Name Index = 38
+MethodRef ConstantPool Type (7)     Offset: 0x0000001c  Class Index = 2
+    Name and type Index = 14
+MethodRef ConstantPool Type (8)     Offset: 0x00000021  Class Index = 3
+    Name and type Index = 15
+MethodRef ConstantPool Type (9)     Offset: 0x00000026  Class Index = 3
+    Name and type Index = 18
+MethodRef ConstantPool Type (10)    Offset: 0x0000002b  Class Index = 5
+    Name and type Index = 14
+MethodRef ConstantPool Type (11)    Offset: 0x00000030  Class Index = 5
+    Name and type Index = 16
+MethodRef ConstantPool Type (12)    Offset: 0x00000035  Class Index = 6
+    Name and type Index = 14
+MethodRef ConstantPool Type (13)    Offset: 0x0000003a  Class Index = 6
+    Name and type Index = 17
+Name_And_Type ConstantPool Type (14)    Offset: 0x0000003f  name_idx = (24)
+    descriptor_idx = (19)
+Name_And_Type ConstantPool Type (15)    Offset: 0x00000044  name_idx = (24)
+    descriptor_idx = (23)
+Name_And_Type ConstantPool Type (16)    Offset: 0x00000049  name_idx = (31)
+    descriptor_idx = (21)
+Name_And_Type ConstantPool Type (17)    Offset: 0x0000004e  name_idx = (32)
+    descriptor_idx = (22)
+Name_And_Type ConstantPool Type (18)    Offset: 0x00000053  name_idx = (33)
+    descriptor_idx = (21)
+UTF8 ConstantPool Type (19)     Offset: 0x00000058  length = 3
+    utf8 = ()V
+UTF8 ConstantPool Type (20)     Offset: 0x0000005e  length = 38
+    utf8 = (Ljava/lang/String;)Ljava/lang/String;
+UTF8 ConstantPool Type (21)     Offset: 0x00000087  length = 22
+    utf8 = (Ljava/lang/String;)[B
+UTF8 ConstantPool Type (22)     Offset: 0x000000a0  length = 22
+    utf8 = ([B)Ljava/lang/String;
+UTF8 ConstantPool Type (23)     Offset: 0x000000b9  length = 5
+    utf8 = ([B)V
+UTF8 ConstantPool Type (24)     Offset: 0x000000c1  length = 6
+    utf8 = &lt;init&gt;
+&lt;snip&gt;
+</pre></div>
+
+
+<p>As previously mentioned, this is alot of output to handle, so 
+there is another command that just provides an overview of the 
+CP Object is <strong>java resolv_cp g</strong>, which provides the objects 
+<em>index</em> value in the array, the <em>type</em> (on the RHS of the equal sign), 
+and the <em>offset</em>.  Note that the CP Object at <strong>index = 0</strong> is 
+always considered a null type.  Below is the output
+of the summarized CP Object information.  After executing this 
+command it can then be possible to query a specific index to for 
+more information like its value. </p>
+<div class="highlight"><pre><span></span>[[0x000002af]&gt; java resolve_cp g
+CP_OBJ Type 1 =  String @ 0xa
+CP_OBJ Type 2 =  Class @ 0xd
+CP_OBJ Type 3 =  Class @ 0x10
+CP_OBJ Type 4 =  Class @ 0x13
+CP_OBJ Type 5 =  Class @ 0x16
+CP_OBJ Type 6 =  Class @ 0x19
+CP_OBJ Type 7 =  MethodRef @ 0x1c
+CP_OBJ Type 8 =  MethodRef @ 0x21
+CP_OBJ Type 9 =  MethodRef @ 0x26
+CP_OBJ Type 10 =  MethodRef @ 0x2b
+CP_OBJ Type 11 =  MethodRef @ 0x30
+CP_OBJ Type 12 =  MethodRef @ 0x35
+CP_OBJ Type 13 =  MethodRef @ 0x3a
+CP_OBJ Type 14 =  NameAndType @ 0x3f
+CP_OBJ Type 15 =  NameAndType @ 0x44
+CP_OBJ Type 16 =  NameAndType @ 0x49
+CP_OBJ Type 17 =  NameAndType @ 0x4e
+CP_OBJ Type 18 =  NameAndType @ 0x53
+CP_OBJ Type 19 =  Utf8 @ 0x58
+CP_OBJ Type 20 =  Utf8 @ 0x5e
+CP_OBJ Type 21 =  Utf8 @ 0x87
+CP_OBJ Type 22 =  Utf8 @ 0xa0
+CP_OBJ Type 23 =  Utf8 @ 0xb9
+CP_OBJ Type 24 =  Utf8 @ 0xc1
+&lt;snip&gt;
+</pre></div>
+
+
+<p>Below are some examples of the <strong>summary</strong>, <strong>type</strong>, and <strong>address</strong> switches.</p>
+<div class="highlight"><pre><span></span>[0x00000312]&gt; java resolve_cp s 10
+MethodRef ConstantPool Type (10)        Offset: 0x0000002b      Class Index = 5
+        Name and type Index = 14
+[0x00000312]&gt; java resolve_cp t 10
+MethodRef
+[0x00000312]&gt; java resolve_cp a 10
+0x2b
+</pre></div>
+
+
+<h3>Looking for Specific Values in the Constant Pool</h3>
+<p>Under some circumstances it might be necessary to look specific
+values in the Constant Pool. For
+instance, if an analyst is looking for a specific value like
+<strong>java/lang/String</strong>, then an analyst can use the 
+<strong>java find_cp_value</strong>.  Currently the whole value need to 
+be a correct match, but this is still a good way to look for 
+unique strings in the class file.</p>
+<div class="highlight"><pre><span></span>[0x00000312]&gt; java find_cp_value s java/lang/String
+Offset: 0x13b idx: 35
+</pre></div>
+
+
+<h2>Conclusion</h2>
+<p>The objective of this post was to walk through the Radare features
+that allow for the examination of code artifacts in a Java class file.
+Specifically, we introduced tools that can be used to dump the contents of
+a class file's CP pool and extract pertinent information from a method. In 
+some of the follow-on posts, techniques that can be used for <em>hooking</em>
+Java methods will be explained during the static analysis of the class,
+and it allows for the interception of the normal execution such that
+a class, or its fields and/or methods can be examined at run-time.  The 
+technique is akin to Aspect Oriented Programming, but it does not require
+decompilation to source code.</p><script type= "text/javascript">
+    if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+        var mathjaxscript = document.createElement('script');
+        mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+        mathjaxscript.type = 'text/javascript';
+        mathjaxscript.src = 'https:' == document.location.protocol
+                ? 'https://c328740.ssl.cf1.rackcdn.com/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML'
+                : 'http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML';
+        mathjaxscript[(window.opera ? "innerHTML" : "text")] =
+            "MathJax.Hub.Config({" +
+            "    config: ['MMLorHTML.js']," +
+            "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'AMS' } }," +
+            "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+            "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+            "    displayAlign: 'center'," +
+            "    displayIndent: '0em'," +
+            "    showMathMenu: true," +
+            "    tex2jax: { " +
+            "        inlineMath: [ ['$','$'] ], " +
+            "        displayMath: [ ['$$','$$'] ]," +
+            "        processEscapes: true," +
+            "        preview: 'TeX'," +
+            "    }, " +
+            "    'HTML-CSS': { " +
+            "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'black ! important'} }" +
+            "    } " +
+            "}); ";
+        (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+    }
+</script>
+</div>
+                    &larr;<a href="https://deeso.github.io/archive/posts/2014/04/radare-java-intro/">
+                            Introduction to Radare Java Reverse Engineering
+                    </a>
+                    &rarr;<a href="https://deeso.github.io/archive/posts/2017/03/xml-tag-tickery/">
+                            Dealing with XML Tags Where Presence indicates True
+                    </a>
+		<div>
+			<h2>Comments</h2>
+<div id="disqus_thread"></div>		<div>
+	</div>	
+		<footer>
+		  <p>Powered by <a href="http://getpelican.com/">Pelican</a>. Theme based on <a href="http://twitter.github.com/bootstrap/">Twitter Bootstrap</a>.</p>
+		  <p>&copy; adam pridgen</p>
+		</footer>
+	  </div>
+
+	</div>
+</body>
+</html>

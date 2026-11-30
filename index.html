@@ -1,93 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<title>dynamically shared objects</title>
-	<meta name="description" content="">
-	<meta name="author" content="adam pridgen">
-	<link rel="shortcut icon" type="image/png" href="http://deeso.github.io/theme/images/icons/favicon.png">
-	<link rel="shortcut icon" type="image/x-icon" href="http://deeso.github.io/images/favicon.ico">
-
-
-
-	<!-- HTML5 shim, for IE6-8 support of HTML elements -->
-	<!--[if lt IE 9]>
-		<script src="http://deeso.github.io/theme/html5.js"></script>
-	<![endif]-->
-
-	<!-- Styles -->
-	<link href="http://deeso.github.io/theme/bootstrap.min.css" rel="stylesheet">
-	<link href="http://deeso.github.io/theme/local.css" rel="stylesheet">
-	<link href="http://deeso.github.io/theme/pygments.css" rel="stylesheet">
-
-    <!-- Feeds -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Personal site: about, experience, CV and projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-<a href="https://github.com/deeso/"><img style="position: absolute; top: 39px; right: 0; border: 0;" src="http://s3.amazonaws.com/github/ribbons/forkme_right_white_ffffff.png" alt="Fork me on GitHub" /></a>
-	<div class="topbar">
-	  <div class="topbar-inner">
-		<div class="container-fluid">
-		  <a class="brand" href="http://deeso.github.io/">dynamically shared objects</a>
-			<ul class="nav">
-					<li><a href="/">Home</a></li>
-					<li><a href="/pages/talks.html">Talks</a></li>
-					<li><a href="/pages/slides.html">Slides</a></li>
-					<li ><a href="http://deeso.github.io/category/development">Development</a></li>
-					<li ><a href="http://deeso.github.io/category/reverse-engineering">Reverse Engineering</a></li>
-			</ul>
-			<p class="pull-right"><a href="http://deeso.github.io/archives.html">[archives]</a> <a href="http://deeso.github.io/tags.html">[tags]</a> <a href="http://deeso.github.io/search.html">[search]</a> </p>
-		</div>
-	  </div>
-	</div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="archive/">Archive</a>
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
 
-	<div class="container-fluid">
-	  <div class="sidebar">
-		<div class="well">
-                        <div class="social">
-			<h3>Links</h3>
-			<ul style="list-style: none;">
-				<li><a href="https://github.com/deeso">Github</a></li>
-				<li><a href="https://bitbucket.org/deeso">Bitbucket</a></li>
-				<li><a href="https://twitter.com/apridgen">Twitter</a></li>
-				<li><a href="https://linkedin.com/in/-dso-">Linkedin</a></li>
-			</ul>
-                        </div> 
-                        <div class="social">
-			<h3>Feeds</h3>
-			<ul style="list-style: none;">
-				<li><a href="feeds/all.atom.xml">All posts</a></li>
-			</ul>
-                        </div>
-		</div>
-	  </div>
-	  <div class="content">
+  <main id="top">
+    <section class="hero container">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <h1 id="name"></h1>
+        <p class="subtitle" id="title"></p>
+        <p class="muted" id="location"></p>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+    </section>
 
-<div class='article'>
-        <h2>Fri 31 March 2017</h2>
-	<h2>Dealing with XML Tags Where Presence indicates True</h2>
-	<div class="summary"><p>This post explains how to "trick" the Go XML parser when marshalling and unmarshalling data.</p> <a href="http://deeso.github.io/posts/2017/03/xml-tag-tickery/">[ more… ]</a>
-	</div>
-</div>	
-<div class='article'>
-        <h2>Sat 12 April 2014</h2>
-	<h2>Using Radare to Enumerate Artifacts in a Java Class File</h2>
-	<div class="summary"><p>This post explains how to use Radare to examine Java class files.</p> <a href="http://deeso.github.io/posts/2014/04/radare-java-artifact-enumeration/">[ more… ]</a>
-	</div>
-</div>	
-<div class='article'>
-        <h2>Wed 09 April 2014</h2>
-	<h2>Introduction to Radare Java Reverse Engineering</h2>
-	<div class="summary"><p>This post will be one of several tutorials on how to use Radare to reverse engineer Java class files and JAR files.</p> <a href="http://deeso.github.io/posts/2014/04/radare-java-intro/">[ more… ]</a>
-	</div>
-</div>	
+    <section id="about" class="container section reveal">
+      <h2>About me</h2>
+      <div id="about-text"></div>
+      <ul class="chips" id="skills"></ul>
+    </section>
 
+    <section id="experience" class="container section reveal">
+      <div class="section-head">
+        <h2>Work history</h2>
+        <a class="btn btn-ghost" id="cv-link-2" target="_blank" rel="noopener">Download CV</a>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+      <h3 class="sub-head">Education</h3>
+      <ul class="edu" id="education"></ul>
+    </section>
 
-		<footer>
-		  <p>Powered by <a href="http://getpelican.com/">Pelican</a>. Theme based on <a href="http://twitter.github.com/bootstrap/">Twitter Bootstrap</a>.</p>
-		  <p>&copy; adam pridgen</p>
-		</footer>
-	  </div>
+    <section id="projects" class="container section reveal">
+      <h2>Projects</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="project-grid"></div>
+      <div id="gh-section" hidden>
+        <h3 class="sub-head">Latest on GitHub</h3>
+        <div class="grid" id="gh-grid"></div>
+      </div>
+    </section>
 
-	</div>
+    <section id="contact" class="container section reveal">
+      <h2>Get in touch</h2>
+      <p class="muted">The best ways to reach me:</p>
+      <div class="link-row" id="contact-links"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
