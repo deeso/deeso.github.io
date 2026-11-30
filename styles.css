@@ -75,8 +75,8 @@ h2 { font-size: 1.6rem; letter-spacing: -.01em; }
 /* Timeline */
 .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
-.timeline li { position: relative; padding-left: 36px; margin-bottom: 28px; }
-.timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
+.timeline > li { position: relative; padding-left: 36px; margin-bottom: 28px; }
+.timeline > li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
 .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .job-head h3 { font-size: 1.1rem; margin: 0; }
 .job-dates { color: var(--muted); font-size: .9rem; white-space: nowrap; }

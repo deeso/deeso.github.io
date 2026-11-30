@@ -1,14 +1,15 @@
 // =====================================================================
 //  EDIT THIS FILE to update your site. Everything on the page is built
 //  from this object — no HTML editing needed.
-//  Entries seeded from the 2017 blog (now at /archive/) — update freely.
+//  Public site: keep employer figures, internal metrics and personal
+//  contact details out of this file.
 // =====================================================================
 window.SITE = {
   name: "Adam Pridgen",
-  title: "Information Security · Reverse Engineering · Software",
+  title: "Security Leadership & Engineering · PhD, CISSP",
   location: "",
   photo: "assets/profile.jpg",       // add an image here; initials show until then
-  cv: "",                            // e.g. "assets/cv.pdf" once you add the PDF
+  cv: "",                            // e.g. "assets/cv.pdf" once you add a public CV
 
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/-dso-", icon: "linkedin" },
@@ -16,66 +17,115 @@ window.SITE = {
   ],
 
   about: [
-    "I'm an information security practitioner who not only writes code, but also reverse engineers it. I try to share new ideas and tools through open source contributions, conferences, and conversation.",
-    "My work spans code review, threat modeling, software penetration testing, and building security tooling. I've presented on a range of security topics as a lecturer and instructor in public, private, and academic settings."
+    "I'm a player-coach security leader who builds programs and ships solutions alongside the teams I manage. I've spent about 20 years in security and 15 in engineering, and I go deep technically: architecting infrastructure, writing code and running investigations, while helping executives understand and manage security risk.",
+    "My work spans incident response, product security, detection and abuse, cloud infrastructure, compliance (SOC 2 Type II, ISO 27001) and privacy. I've built security teams and programs from zero at an AI company, at Roblox and across my career, and I hold two U.S. patents in security automation (US 11,019,083 and US 11,003,790)."
   ],
 
-  skills: ["Reverse Engineering", "Penetration Testing", "Code Review", "Threat Modeling", "Python", "Java", "Go"],
+  skills: [
+    "Incident Response", "Product Security", "Threat Modeling", "Detection & Abuse",
+    "SecOps", "Privacy", "GRC & Compliance", "AWS", "Kubernetes", "Terraform",
+    "CI/CD", "Python", "AI / LLM Security"
+  ],
 
   // start/end are optional — leave "" to hide the dates.
   experience: [
     {
-      role: "Information Security Consultant",
-      company: "Independent",
-      url: "",
-      start: "",
-      end: "",
-      summary: "Code reviews, threat modeling, and software penetration testing.",
-      highlights: []
-    },
-    {
-      role: "Security Engineer",
-      company: "Praetorian",
-      url: "https://www.praetorian.com",
-      start: "",
-      end: "",
-      summary: "",
+      role: "Head of Security and Infrastructure",
+      company: "You.com",
+      url: "https://you.com",
+      start: "2023",
+      end: "Present",
+      summary: "Leading security, infrastructure, IT and privacy at an AI search company.",
       highlights: [
-        "Helped build internal security testing standards and guidelines.",
-        "Developed tools and executed security engagements."
+        "Lead a team across infrastructure, IT, security and privacy, including incident response for privacy, security and reliability events.",
+        "Built security, compliance and privacy programs from zero to SOC 2 Type II, with HIPAA, GDPR and Data Privacy Framework work alongside.",
+        "Built bot and abuse defenses with data science, and architected AWS infrastructure (EKS, Redis, Cloudflare) fully as code with Terraform.",
+        "Led platform migrations for cloud, observability and source control, and automated compliance monitoring across vendors and services."
       ]
     },
     {
-      role: "Infantryman",
-      company: "U.S. Army",
+      role: "Senior Threat Intelligence Engineer",
+      company: "Amazon",
+      url: "",
+      start: "2022",
+      end: "2023",
+      summary: "",
+      highlights: [
+        "Drove policy changes across multiple business units based on threat analysis.",
+        "Architected scalable AWS-based malware analysis infrastructure integrated with security platforms.",
+        "Created automated response protocols for emerging threats, and mentored peers."
+      ]
+    },
+    {
+      role: "Principal Software Security Engineer",
+      company: "Roblox",
+      url: "",
+      start: "2020",
+      end: "2022",
+      summary: "",
+      highlights: [
+        "Built security frameworks, roadmaps and metrics with executive leadership.",
+        "Led technical recruiting and formed two security teams.",
+        "Built a threat intelligence program and defined cloud security strategy.",
+        "Led threat modeling, defense-in-depth design and automated security testing."
+      ]
+    },
+    {
+      role: "Threat Intelligence Engineer / CSIRT Investigator",
+      company: "Cisco",
+      url: "",
+      start: "2018",
+      end: "2020",
+      summary: "",
+      highlights: [
+        "Led incident response and investigations, and wrote incident response playbooks.",
+        "Automated threat intelligence collection and analysis with Python.",
+        "Identified novel Docker-based threat activity and linked it to known threat actor groups."
+      ]
+    },
+    {
+      role: "Earlier career",
+      company: "Independent consulting · Praetorian · U.S. Army",
       url: "",
       start: "",
       end: "",
-      summary: "Where my information security career began.",
+      summary: "Security consulting (code review, threat modeling, software penetration testing), building security testing standards and tools at Praetorian, and a start in the U.S. Army as an infantryman.",
       highlights: []
     }
   ],
 
   education: [
-    { degree: "Ph.D., Computer Science", school: "Rice University", year: "" },
-    { degree: "M.S., Engineering", school: "University of Texas", year: "" },
+    { degree: "Ph.D., Computer Science (security, AI/ML)", school: "Rice University", year: "2017" },
+    { degree: "M.S., Electrical Engineering", school: "University of Texas", year: "2007" },
     { degree: "B.S., Electrical Engineering", school: "University of Texas", year: "" }
   ],
 
-  // Hand-picked projects shown as cards. Tags power the filter buttons.
+  // Project cards. Tags power the filter buttons. "demo" is the link shown.
   projects: [
+    {
+      name: "Vocabulary Builder",
+      description: "A vocabulary app with synonym and antonym challenges, etymology and spaced repetition. It installs as an offline web app.",
+      tags: ["Web App", "PWA"],
+      demo: "https://deeso.github.io/vocabulary-builder/",
+      demoLabel: "Open app →"
+    },
+    {
+      name: "Kettlebell Timer",
+      description: "An installable, offline-first workout timer for kettlebell and bodyweight training: AMRAP, rounds and EMOM workouts, voice calls, form cues and load categories.",
+      tags: ["Web App", "PWA"],
+      demo: "https://deeso.github.io/kettlebell-app/",
+      demoLabel: "Open app →"
+    },
     {
       name: "radare2 Java support",
       description: "Contributed support for analyzing Java class files, plus several other features, to the radare reverse engineering framework.",
-      tags: ["Reverse Engineering", "C"],
-      repo: "",
+      tags: ["Reverse Engineering"],
       demo: "archive/posts/2014/04/radare-java-intro/"
     },
     {
       name: "XML tag trickery",
       description: "A write-up on XML parsing tricks, from the blog archive.",
-      tags: ["Parsing", "Go"],
-      repo: "",
+      tags: ["Writing"],
       demo: "archive/posts/2017/03/xml-tag-tickery/"
     }
   ],
