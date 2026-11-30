@@ -150,6 +150,44 @@ window.SITE = {
     }
   ],
 
+  // Content for opportunities.html. Each section becomes a block of cards.
+  connect: {
+    intro: "I enjoy working with people who are building security programs, growing into security roles, or sharing what they've learned. Here is what I'm open to and how to reach me.",
+    sections: [
+      {
+        id: "opportunities",
+        title: "Opportunities",
+        lead: "Conversations I'm glad to have.",
+        items: [
+          { title: "Security leadership", text: "Building security, infrastructure, IT and privacy programs at startups. I prefer companies from pre-seed through Series B, in any industry, and I'm also open to Series C." },
+          { title: "Advisory", text: "Security program design, SOC 2 and ISO 27001 readiness, incident response, abuse and fraud defense, and AI security." },
+          { title: "Collaboration", text: "Research, tooling and writing on detection, incident response and using AI agents safely in security work." }
+        ]
+      },
+      {
+        id: "outreach",
+        title: "Outreach",
+        lead: "Talks, teaching and community.",
+        items: [
+          { title: "Speaking", text: "Conference talks, panels, podcasts and internal tech talks on security leadership, incident response and AI in security." },
+          { title: "Teaching", text: "Guest lectures and workshops. I've taught security topics in public, private and academic settings." },
+          { title: "Past talks", text: "Slides and talks from earlier years are in the blog archive.", link: { label: "See past talks →", url: "archive/pages/talks.html" } }
+        ]
+      },
+      {
+        id: "mentorship",
+        title: "Mentorship",
+        lead: "Paying it forward.",
+        items: [
+          { title: "Who I can help", text: "Engineers moving into security, security engineers moving into leadership, and people considering a PhD or research path." },
+          { title: "Topics", text: "Career paths in security, incident response, building a program from zero, compliance without the busywork, and practical AI workflows." },
+          { title: "Format", text: "Occasional one-off conversations. Send a short note with your background and what you'd like to talk about." }
+        ]
+      }
+    ],
+    cta: "The best way to reach me is a LinkedIn message. A sentence or two about who you are and what you have in mind helps me reply quickly."
+  },
+
   // Pulls your latest public repos live from the GitHub API. "" to turn off.
   githubUser: "",
   githubRepoCount: 6
