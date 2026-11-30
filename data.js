@@ -11,6 +11,9 @@ window.SITE = {
   photo: "assets/avatar.svg",        // profile image; initials show if it fails to load
   cv: "",                            // e.g. "assets/cv.pdf" once you add a public CV
 
+  // One or two sentences for the minimal home page.
+  intro: "Player-coach security leader. About 20 years in security and 15 in engineering, building programs from zero and shipping alongside the teams I lead.",
+
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/-dso-", icon: "linkedin" },
     { label: "Blog archive", url: "archive/",                      icon: "link" }
@@ -187,6 +190,13 @@ window.SITE = {
     ],
     cta: "The best way to reach me is a LinkedIn message. A sentence or two about who you are and what you have in mind helps me reply quickly."
   },
+
+  // Reading lists for books.html, loaded live from GitHub gists, so editing
+  // a gist updates the site with no commit. Format: category lines, each
+  // followed by items like "a. Title" or "-. Title".
+  booklists: [
+    { title: "Just a book list from someone who's not famous", user: "deeso", gist: "00504e723458c66ed418ee69fb1373ac", file: "booklist" }
+  ],
 
   // Pulls your latest public repos live from the GitHub API. "" to turn off.
   githubUser: "",

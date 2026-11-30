@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 msg="${1:-Update site}"
 v=$(date +%Y%m%d%H%M)
-perl -pi -e 's#(href|src)="([a-z-]+\.(?:css|js))(\?v=[^"]*)?"#$1="$2?v='"$v"'"#g' index.html opportunities.html
+perl -pi -e 's#(href|src)="([a-z-]+\.(?:css|js))(\?v=[^"]*)?"#$1="$2?v='"$v"'"#g' *.html
 
 git add -A
 git commit -m "$msg"

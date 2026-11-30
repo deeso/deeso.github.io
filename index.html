@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
-  <meta name="description" content="Personal site: about, experience, CV and projects.">
+  <title>Adam Pridgen</title>
+  <meta name="description" content="Adam Pridgen: security leadership and engineering.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -13,87 +13,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202611292157">
+  <link rel="stylesheet" href="styles.css?v=202611301701">
   <script>
-    // Apply saved theme before paint to avoid a flash
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand" id="brand"></a>
+      <a href="./" class="brand" id="brand"></a>
       <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#patents">Patents</a>
-        <a href="opportunities.html">Work with me</a>
-        <a href="#contact">Contact</a>
-        <a href="archive/">Archive</a>
-        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
-      </nav>
+      <nav class="nav-links" id="nav-links"></nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero container">
+  <main id="top" class="container home">
+    <section class="hero">
       <div class="avatar" id="avatar"></div>
       <div>
         <h1 id="name"></h1>
         <p class="subtitle" id="title"></p>
-        <p class="muted" id="location"></p>
+        <p class="intro" id="intro"></p>
         <div class="hero-actions" id="hero-actions"></div>
       </div>
     </section>
-
-    <section id="about" class="container section reveal">
-      <h2>About me</h2>
-      <div id="about-text"></div>
-      <ul class="chips" id="skills"></ul>
-    </section>
-
-    <section id="experience" class="container section reveal">
-      <div class="section-head">
-        <h2>Work history</h2>
-        <a class="btn btn-ghost" id="cv-link-2" target="_blank" rel="noopener">Download CV</a>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
-      <h3 class="sub-head">Education</h3>
-      <ul class="edu" id="education"></ul>
-    </section>
-
-    <section id="projects" class="container section reveal">
-      <h2>Projects</h2>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="project-grid"></div>
-      <div id="gh-section" hidden>
-        <h3 class="sub-head">Latest on GitHub</h3>
-        <div class="grid" id="gh-grid"></div>
-      </div>
-    </section>
-
-    <section id="patents" class="container section reveal">
-      <h2>Patents</h2>
-      <div class="grid" id="patent-grid"></div>
-    </section>
-
-    <section id="contact" class="container section reveal">
-      <h2>Get in touch</h2>
-      <p class="muted">The best ways to reach me. For speaking, advisory or mentorship, see <a href="opportunities.html">Work with me</a>.</p>
-      <div class="link-row" id="contact-links"></div>
-    </section>
+    <ul class="page-links">
+      <li><a href="work.html"><strong>Work history</strong><span>Experience, education, patents, projects</span></a></li>
+      <li><a href="books.html"><strong>Books</strong><span>What I read and recommend</span></a></li>
+      <li><a href="opportunities.html"><strong>Work with me</strong><span>Advisory, speaking, mentorship</span></a></li>
+      <li><a href="archive/"><strong>Blog archive</strong><span>Posts and talks, 2014–2017</span></a></li>
+    </ul>
   </main>
 
   <footer class="footer container">
     <span id="footer-text"></span>
   </footer>
 
-  <script src="data.js?v=202611292157"></script>
-  <script src="common.js?v=202611292157"></script>
-  <script src="script.js?v=202611292157"></script>
+  <script src="data.js?v=202611301701"></script>
+  <script src="common.js?v=202611301701"></script>
+  <script src="home.js?v=202611301701"></script>
 </body>
 </html>

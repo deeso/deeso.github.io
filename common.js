@@ -16,7 +16,27 @@
   const linkBtn = (l, cls = "btn") =>
     `<a class="${cls}" href="${esc(l.url)}"${isExternal(l.url) ? ' target="_blank" rel="noopener"' : ""}>${ICONS[l.icon] || ICONS.link}${esc(l.label)}</a>`;
 
+  // Site-wide navigation, shared by every page.
+  const PAGES = [
+    { href: "./", label: "Home" },
+    { href: "work.html", label: "Work history" },
+    { href: "books.html", label: "Books" },
+    { href: "opportunities.html", label: "Work with me" },
+    { href: "archive/", label: "Archive" }
+  ];
+
+  function renderNav() {
+    const nav = $("nav-links");
+    if (!nav) return;
+    const here = location.pathname.split("/").pop() || "./";
+    const cur = here === "index.html" ? "./" : here;
+    nav.innerHTML = PAGES.map((p) =>
+      `<a href="${p.href}"${p.href === cur ? ' aria-current="page"' : ""}>${esc(p.label)}</a>`).join("") +
+      '<button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>';
+  }
+
   function init() {
+    renderNav();
     if ($("brand")) $("brand").textContent = S.name || "";
     if ($("footer-text")) $("footer-text").textContent = `© ${new Date().getFullYear()} ${S.name || ""}`;
 

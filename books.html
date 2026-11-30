@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books</title>
+  <meta name="description" content="Books I read and recommend, grouped by topic.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202611301701">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container page-hero">
+      <p class="eyebrow">Books</p>
+      <h1 id="books-title">Reading list</h1>
+      <p class="lead">Books that shaped how I lead, decide and live, grouped by what they helped me with.</p>
+    </section>
+    <section class="container section" id="books">
+      <p class="muted" id="books-status">Loading the list…</p>
+      <div id="book-lists"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js?v=202611301701"></script>
+  <script src="common.js?v=202611301701"></script>
+  <script src="books.js?v=202611301701"></script>
+</body>
+</html>

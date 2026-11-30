@@ -1,33 +1,9 @@
 (function () {
-  const { S, $, esc } = window.SiteUI;
+  const { S, $, esc, linkBtn } = window.SiteUI;
 
-  const { ICONS, linkBtn } = window.SiteUI;
-
-  // ---- Header / hero ----
-  document.title = S.name ? `${S.name} — ${S.title || "Portfolio"}` : "Portfolio";
-  $("name").textContent = S.name || "";
-  $("title").textContent = S.title || "";
-  $("location").textContent = S.location || "";
-
-  const initials = (S.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  if (S.photo) {
-    const img = new Image();
-    img.alt = S.name || "Profile photo";
-    img.onload = () => { $("avatar").innerHTML = ""; $("avatar").appendChild(img); };
-    img.onerror = () => { $("avatar").textContent = initials; };
-    $("avatar").textContent = initials;
-    img.src = S.photo;
-  } else {
-    $("avatar").textContent = initials;
-  }
-
+  if (S.name) document.title = `Work history — ${S.name}`;
   const links = S.links || [];
-  let actions = "";
-  if (S.cv) actions += `<a class="btn btn-primary" href="${esc(S.cv)}" target="_blank" rel="noopener">${ICONS.file}Download CV</a>`;
-  actions += links.map((l) => linkBtn(l)).join("");
-  $("hero-actions").innerHTML = actions;
-
-  if (S.cv) $("cv-link-2").href = S.cv; else $("cv-link-2").remove();
+  if (S.cv) $("cv-link").href = S.cv; else $("cv-link").remove();
 
   // ---- About ----
   $("about-text").innerHTML = (S.about || []).map((p) => `<p>${esc(p)}</p>`).join("");
@@ -94,7 +70,7 @@
       </article>`).join("");
   } else {
     $("patents").remove();
-    document.querySelector('a[href="#patents"]')?.remove();
+    document.querySelector('.jump-links a[href="#patents"]')?.remove();
   }
 
   // ---- Live GitHub repos (optional) ----
