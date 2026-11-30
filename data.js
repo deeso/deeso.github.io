@@ -12,7 +12,6 @@ window.SITE = {
 
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/-dso-", icon: "linkedin" },
-    { label: "GitHub",   url: "https://github.com/deeso",          icon: "github" },
     { label: "Blog archive", url: "archive/",                      icon: "link" }
   ],
 
@@ -69,7 +68,7 @@ window.SITE = {
       name: "radare2 Java support",
       description: "Contributed support for analyzing Java class files, plus several other features, to the radare reverse engineering framework.",
       tags: ["Reverse Engineering", "C"],
-      repo: "https://github.com/radareorg/radare2",
+      repo: "",
       demo: "archive/posts/2014/04/radare-java-intro/"
     },
     {
@@ -82,6 +81,6 @@ window.SITE = {
   ],
 
   // Pulls your latest public repos live from the GitHub API. "" to turn off.
-  githubUser: "deeso",
+  githubUser: "",
   githubRepoCount: 6
 };
