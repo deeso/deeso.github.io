@@ -18,7 +18,7 @@ window.SITE = {
   posts: [
     {
       title: "Everyone Is a Manager Now: Building Resilient Security in the Age of AI",
-      url: "blog/ai-evolving-security-teams.html",
+      url: "blog/ai-evolution-resilient-teams.html",
       date: "2026-12-13",
       readTime: "8 min read",
       summary: "AI turns doers into managers of agents. What that means for security tooling, team sizing, agility and how we measure resilience."
