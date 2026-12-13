@@ -166,3 +166,21 @@ h2 { font-size: 1.6rem; letter-spacing: -.01em; }
   .card { box-shadow: none; break-inside: avoid; }
   body { background: #fff; color: #000; }
 }
+
+/* Writing: blog posts */
+.article { max-width: 720px; padding-top: 64px; padding-bottom: 64px; }
+.article-head { margin-bottom: 2rem; }
+.article-head h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+.article-meta { color: var(--muted); font-size: .92rem; margin: 0; }
+.article p, .article li { font-size: 1.06rem; line-height: 1.75; }
+.article h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.article ul { padding-left: 1.3rem; }
+.article li { margin: .4rem 0; }
+.article-foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.article table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.article th, .article td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.article th { font-weight: 600; background: var(--surface); }
+.paper h3 a { color: var(--text); }
+.paper h3 a:hover { color: var(--accent); }
+.post-summary { margin: .4rem 0 0; }

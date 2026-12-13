@@ -7,7 +7,8 @@ cd "$(dirname "$0")"
 base="https://deeso.github.io"
 today=$(date +%F)
 
-pages=(index.html work.html papers.html books.html opportunities.html archive/index.html)
+pages=(index.html work.html papers.html books.html opportunities.html blog/index.html archive/index.html)
+while IFS= read -r f; do pages+=("$f"); done < <(find blog -name '*.html' ! -name index.html | sort)
 while IFS= read -r f; do pages+=("$f"); done < <(
   find archive/pages archive/posts -name '*.html' | grep -vE '^archive/posts/[0-9]{4}/index\.html$' | sort)
 
@@ -23,6 +24,7 @@ while IFS= read -r f; do pages+=("$f"); done < <(
     else mod=$(git log -1 --format=%cs -- "$f"); mod=${mod:-$today}; fi
     case "$f" in
       index.html) pri="1.0" ;;
+      blog/*)     pri="0.7" ;;
       archive/*)  pri="0.5" ;;
       *)          pri="0.8" ;;
     esac

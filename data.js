@@ -14,6 +14,17 @@ window.SITE = {
   // One or two sentences for the minimal home page.
   intro: "Player-coach security leader. About 20 years in security and 15 in engineering, building programs from zero and shipping alongside the teams I lead.",
 
+  // Writing (blog/). Each post is a page in blog/; newest shows first.
+  posts: [
+    {
+      title: "Everyone Is a Manager Now: Building Resilient Security in the Age of AI",
+      url: "blog/ai-evolving-security-teams.html",
+      date: "2026-12-13",
+      readTime: "8 min read",
+      summary: "AI turns doers into managers of agents. What that means for security tooling, team sizing, agility and how we measure resilience."
+    }
+  ],
+
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/-dso-", icon: "linkedin" },
     { label: "Blog archive", url: "archive/",                      icon: "link" }

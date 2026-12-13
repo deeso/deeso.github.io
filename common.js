@@ -21,6 +21,7 @@
     { href: "./", label: "Home" },
     { href: "work.html", label: "Work history" },
     { href: "papers.html", label: "Papers" },
+    { href: "blog/", label: "Writing" },
     { href: "books.html", label: "Books" },
     { href: "opportunities.html", label: "Work with me" },
     { href: "archive/", label: "Archive" }
@@ -29,8 +30,9 @@
   function renderNav() {
     const nav = $("nav-links");
     if (!nav) return;
-    const here = location.pathname.split("/").pop() || "./";
-    const cur = here === "index.html" ? "./" : here;
+    // Path from the site root, so pages in subfolders (blog/) match too.
+    const path = location.pathname.replace(/^\//, "").replace(/index\.html$/, "");
+    const cur = path === "" ? "./" : path.startsWith("blog/") ? "blog/" : path;
     nav.innerHTML = PAGES.map((p) =>
       `<a href="${p.href}"${p.href === cur ? ' aria-current="page"' : ""}>${esc(p.label)}</a>`).join("") +
       '<button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>';
