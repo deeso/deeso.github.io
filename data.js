@@ -17,7 +17,7 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
-      title: "Everyone Is a Manager Now: Building Resilient Security in the Age of AI",
+      title: "Building Resilient Security in the Age of AI",
       url: "blog/ai-evolution-resilient-teams.html",
       date: "2026-12-13",
       readTime: "8 min read",
