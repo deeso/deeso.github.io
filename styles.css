@@ -184,3 +184,10 @@ h2 { font-size: 1.6rem; letter-spacing: -.01em; }
 .paper h3 a { color: var(--text); }
 .paper h3 a:hover { color: var(--accent); }
 .post-summary { margin: .4rem 0 0; }
+
+/* Writing: archive callout on the Writing page and every post */
+.archive-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 2.5rem; padding: 24px 28px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); }
+.archive-callout p { margin: 0; font-size: .98rem; color: var(--muted); }
+.archive-callout .archive-callout-title { color: var(--text); font-weight: 600; font-size: 1.05rem; margin-bottom: .3rem; }
+.archive-callout .btn { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 640px) { .archive-callout { flex-direction: column; align-items: flex-start; } }
