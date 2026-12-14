@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "Closing the Speed Gap: Faster Detection and Response Against AI-Driven Attacks",
+      url: "blog/closing-the-speed-gap.html",
+      date: "2026-12-14",
+      readTime: "6 min read",
+      summary: "Most lost time in detection and response is waiting for data, context and permission. How to remove each wait before AI-driven attackers exploit it."
+    },
+    {
       title: "Building Resilient Security in the Age of AI",
       url: "blog/ai-evolution-resilient-teams.html",
       date: "2026-12-13",
