@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "The Diagnosis Is In: Why Post-Quantum Migration Can\u2019t Wait for the Quantum Computer",
+      url: "blog/post-quantum-diagnosis.html",
+      date: "2026-12-14",
+      readTime: "9 min read",
+      summary: "The quantum threat is real but distant. AI finding flaws in today\u2019s cryptography is happening now. Why PQC migration is a strategic risk, and how to start."
+    },
+    {
       title: "Closing the Speed Gap: Faster Detection and Response Against AI-Driven Attacks",
       url: "blog/closing-the-speed-gap.html",
       date: "2026-12-14",

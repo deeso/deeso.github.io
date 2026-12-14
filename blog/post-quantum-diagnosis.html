@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>The Diagnosis Is In: Why Post-Quantum Migration Can’t Wait for the Quantum Computer — Adam Pridgen</title>
+  <meta name="description" content="The quantum threat is real but distant. AI finding flaws in today’s cryptography is happening now. Why PQC migration is a strategic risk, and how to start.">
+  <meta name="author" content="Adam Pridgen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Diagnosis Is In: Why Post-Quantum Migration Can’t Wait for the Quantum Computer">
+  <meta property="og:description" content="The quantum threat is real but distant. AI finding flaws in today’s cryptography is happening now. Why PQC migration is a strategic risk, and how to start.">
+  <meta property="og:url" content="https://deeso.github.io/blog/post-quantum-diagnosis.html">
+  <meta property="article:published_time" content="2026-12-14">
+  <link rel="canonical" href="https://deeso.github.io/blog/post-quantum-diagnosis.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202612131934">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="container article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="blog/">Writing</a></p>
+        <h1>The Diagnosis Is In: Why Post-Quantum Migration Can&rsquo;t Wait for the Quantum Computer</h1>
+        <p class="article-meta"><time datetime="2026-12-14">December 14, 2026</time> · 9 min read</p>
+      </header>
+
+      <p>Imagine a routine checkup. Nothing hurts and nothing is broken. But the blood work comes back with numbers that point one way: given where your health parameters are today, there is a high likelihood of an acute condition down the road. Your doctor doesn&rsquo;t schedule surgery. They tell you to change your diet, start a medication and come back in six months. The condition hasn&rsquo;t happened yet. The time to act is now, because acting later is harder, more expensive and sometimes too late.</p>
+      <p>That is where we are with cryptography.</p>
+      <p>The debate about post-quantum cryptography (PQC) usually centers on a single question: when will a quantum computer be able to break RSA and elliptic-curve cryptography? It is a fair question, and the honest answer is &ldquo;probably not soon.&rdquo; But it is the wrong question to anchor a strategy on. The more immediate pressure on today&rsquo;s cryptography isn&rsquo;t quantum. It&rsquo;s AI, which is finding weaknesses in the cryptographic software we already depend on, faster than our ability to replace it.</p>
+      <p>PQC is the next generation of cryptosystems. The attention it is getting isn&rsquo;t only about a future quantum computer. It&rsquo;s about the fact that our current cryptographic foundation is aging, under new kinds of scrutiny, and overdue for renewal.</p>
+
+      <h2>The quantum threat: real, but not this year</h2>
+      <p>Let&rsquo;s be clear about the odds. A cryptographically relevant quantum computer does not exist today, and the probability of one breaking your RSA keys in the next year or two is low.</p>
+      <p>But the estimates keep moving in one direction. In May 2025, Google&rsquo;s Craig Gidney estimated that a 2048-bit RSA key could be factored in under a week by a quantum computer with fewer than one million noisy qubits (<a href="https://arxiv.org/abs/2505.15917">arXiv</a>). That is a twenty-fold drop from his 2019 estimate of 20 million qubits. Google noted that today&rsquo;s machines with useful error rates have only about 100 to 1,000 qubits (<a href="https://blog.google/security/tracking-cost-of-quantum-factori/?hl=en">Google</a>). The gap is still large, but it is closing from both sides: better hardware and cheaper algorithms.</p>
+      <p>There is also a reason the timeline matters before the machine exists. Adversaries can record encrypted traffic today and decrypt it later, once they can. For data that must stay secret for ten or twenty years, such as health records, state secrets, financial histories and intellectual property, the exposure has already started.</p>
+
+      <h2>The nearer risk: AI is already finding the cracks</h2>
+      <p>While the industry debates quantum timelines, AI has quietly changed the odds on a different front.</p>
+      <p>In January 2026, OpenSSL, the library behind a huge share of the internet&rsquo;s encrypted traffic, shipped fixes for twelve previously unknown vulnerabilities. Researchers at AISLE said their AI system made the original discovery of all twelve (<a href="https://www.globenewswire.com/news-release/2026/01/27/3226775/0/en/AISLE-Researchers-Identify-12-New-Security-Vulnerabilities-in-OpenSSL-Using-AI-Driven-Discovery.html">GlobeNewswire</a>). One allowed malicious code execution and was rated critical by CISA (<a href="https://heise.de/-11161961">heise</a>). Some of the flaws had survived in heavily reviewed code since the early days of HTTPS (<a href="https://www.techradar.com/pro/security/this-might-be-one-job-where-ai-stepping-up-isnt-such-a-problem-ai-assisted-cybersecurity-team-discovers-mass-of-openssl-vulnerabilities-praised-for-high-quality-of-the-reports-and-their-constructive-collaboration">TechRadar</a>).</p>
+      <p>It didn&rsquo;t stop there. A later OpenSSL release patched 18 vulnerabilities, including a high-severity use-after-free in signature verification found by a researcher working with Anthropic&rsquo;s Claude. Several of the lower-severity issues in that release could lead to message forgery or even recovery of private keys (<a href="https://www.securityweek.com/openssl-patches-high-severity-vulnerability-found-with-ai/">SecurityWeek</a>).</p>
+      <p>To be precise about what this means: these are flaws in how cryptography is implemented, not proofs that RSA or elliptic-curve math is broken. But that distinction matters less than it sounds. Attackers don&rsquo;t break the math; they break the software, the protocols and the configurations around it. Decades of trust in mature cryptographic code rested partly on the assumption that the bugs had all been found. AI is showing that assumption was wrong, and the same tools that help defenders find these flaws are available to attackers.</p>
+      <p>The probability of a quantum attack is low. The probability of AI finding exploitable weaknesses in today&rsquo;s cryptographic stack is not. It is already happening.</p>
+
+      <h2>We&rsquo;ve seen this before: 3DES and the move to AES</h2>
+      <p>Cryptographic transitions are rarely triggered by a single catastrophic break. They are driven by weaknesses that accumulate until the risk of staying put outweighs the cost of moving.</p>
+      <p>Triple DES is the clearest example. It was built as a stopgap to stretch the life of DES, but it inherited DES&rsquo;s small 64-bit block size. NIST has said that this weakness is what motivated the 128-bit block size required for AES (<a href="https://csrc.nist.gov/News/2017/Update-to-Current-Use-and-Deprecation-of-TDEA">NIST</a>). For years, 3DES lingered in payment systems, VPNs and TLS anyway, because it still worked and replacing it was inconvenient.</p>
+      <p>Then, in 2016, the Sweet32 research showed that the small block could be exploited in real protocols: once enough traffic was encrypted under one key, an attacker could recover plaintext such as HTTPS cookies (<a href="https://sweet32.info/">Sweet32</a>). That turned a theoretical concern into a practical one. NIST restricted 3DES in 2017 and disallowed it for new encryption after 2023 (<a href="https://www.techtarget.com/cybersecurity/tip/What-is-Triple-DES-and-why-is-it-disallowed">TechTarget</a>). Organizations that had already moved to AES barely noticed. Those that hadn&rsquo;t spent years in a scramble.</p>
+      <p>The lesson for today is the pattern, not the specific flaw. A known structural weakness, a demonstration that made it real, then a deadline. With PQC, the structural weakness (vulnerability to quantum algorithms) has been known since Shor published in 1994. AI is now playing the role Sweet32 played: making the fragility of the current stack concrete. And the deadlines are already on the calendar.</p>
+
+      <h2>A strategic risk, not a technical footnote</h2>
+      <p>It is tempting to file PQC under &ldquo;crypto team problem.&rdquo; That is a mistake. Cryptography sits underneath identity, payments, software updates, device trust, partner connections and regulatory compliance. When it has to change, everything built on it has to change too.</p>
+      <p>The deadlines are now concrete. On October 27, 2026, NIST published the final version of IR 8547, its transition plan: every approved quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed under NIST standards after 2035, regardless of key size (<a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">Cloud Security Alliance</a>). The replacement algorithms have been standardized since 2024 in FIPS 203, 204 and 205.</p>
+      <p>Four years sounds like plenty of time. It isn&rsquo;t. Hardware security modules, PKI hierarchies, embedded devices and mainframe applications run on replacement cycles measured in years, sometimes decades. For many organizations, 2030 is not a distant milestone. It is roughly one budget cycle and one hardware refresh away.</p>
+      <p>That makes PQC a board-level issue: a long-running, cross-functional program with real cost, real deadlines and real consequences if it slips.</p>
+
+      <h2>Building the migration strategy</h2>
+      <p>Back to the medical analogy. A good treatment plan doesn&rsquo;t start with surgery. It starts with understanding the patient, then makes steady changes that reduce risk over time. A PQC migration works the same way.</p>
+      <ol>
+        <li><strong>Take inventory.</strong> You can&rsquo;t migrate what you can&rsquo;t find. Build a cryptographic bill of materials: which algorithms, libraries, certificates, keys and protocols are in use, where, and who owns them. Most organizations discover far more cryptography than they expected, much of it buried in vendor products.</li>
+        <li><strong>Rank by exposure.</strong> Prioritize data with a long secrecy life, systems facing the internet or partners, and anything that signs code or firmware. These are the places where harvest-now-decrypt-later and AI-found flaws both bite hardest.</li>
+        <li><strong>Build crypto-agility.</strong> The goal isn&rsquo;t to swap one algorithm for another once. It&rsquo;s to make swapping routine. Centralize cryptographic libraries, avoid hard-coded algorithms, and make key and certificate rotation automated. The next weakness, quantum or AI-found, should be a configuration change, not a rewrite.</li>
+        <li><strong>Go hybrid first.</strong> Combine a classical algorithm with a post-quantum one during the transition, so a flaw in either doesn&rsquo;t leave you exposed. Major browsers and TLS libraries already support this.</li>
+        <li><strong>Bring vendors along.</strong> Much of your cryptography lives in products you don&rsquo;t control. Put PQC readiness and crypto-agility into procurement requirements and contract renewals now.</li>
+        <li><strong>Keep patching the present.</strong> Migrating to PQC doesn&rsquo;t excuse running stale versions of OpenSSL today. The AI-found vulnerabilities are in production code right now.</li>
+      </ol>
+      <p><strong>For critical infrastructure, finance and other legacy-heavy organizations,</strong> the urgency is higher. These sectors run long-lived systems such as industrial controllers, payment networks, mainframes and embedded devices that can&rsquo;t be patched on a monthly cycle. Their data, from financial records to infrastructure designs, often needs to stay confidential for decades. And they are prime targets for well-resourced adversaries who are patient enough to harvest now and decrypt later. For them, the right time to start was a few years ago. The second-best time is this quarter.</p>
+
+      <h2>Read the noise as a warning, not a sales pitch</h2>
+      <p>There is no shortage of noise around PQC: vendor webinars, &ldquo;quantum-safe&rdquo; product labels, predictions of a looming &ldquo;Q-Day.&rdquo; It is easy to dismiss all of it as hype, and some of it is.</p>
+      <p>But the noise itself is a cautionary tale. When standards bodies, governments, browser makers and cryptographers all point in the same direction, the signal underneath is worth taking seriously, even if the marketing around it is overheated. The risk isn&rsquo;t that the quantum computer arrives tomorrow. The risk is that we treat a well-understood, long-signposted transition as optional until it becomes an emergency, the way many organizations did with 3DES.</p>
+      <p>The test results are in. The quantum threat is real but distant. The AI threat to today&rsquo;s cryptographic stack is here now. The standards and deadlines are set. Like a patient with a worrying diagnosis, we don&rsquo;t need to panic. We need to start the treatment plan: take inventory, build crypto-agility, migrate the highest-risk systems first, and keep going.</p>
+      <p>The organizations that start now will experience PQC as a well-managed program. The ones that wait will experience it as an incident.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, arXiv, May 2025</li>
+        <li><a href="https://blog.google/security/tracking-cost-of-quantum-factori/?hl=en">Tracking the Cost of Quantum Factoring</a>, Google Security Blog, May 2025</li>
+        <li><a href="https://www.globenewswire.com/news-release/2026/01/27/3226775/0/en/AISLE-Researchers-Identify-12-New-Security-Vulnerabilities-in-OpenSSL-Using-AI-Driven-Discovery.html">AISLE Researchers Identify 12 New Security Vulnerabilities in OpenSSL</a>, GlobeNewswire, January 2026</li>
+        <li><a href="https://heise.de/-11161961">OpenSSL: 12 security gaps, one allows malicious code execution and is critical</a>, heise</li>
+        <li><a href="https://www.techradar.com/pro/security/this-might-be-one-job-where-ai-stepping-up-isnt-such-a-problem-ai-assisted-cybersecurity-team-discovers-mass-of-openssl-vulnerabilities-praised-for-high-quality-of-the-reports-and-their-constructive-collaboration">AI-assisted cybersecurity team discovers mass of OpenSSL vulnerabilities</a>, TechRadar</li>
+        <li><a href="https://www.securityweek.com/openssl-patches-high-severity-vulnerability-found-with-ai/">OpenSSL Patches High-Severity Vulnerability Found With AI</a>, SecurityWeek</li>
+        <li><a href="https://csrc.nist.gov/News/2017/Update-to-Current-Use-and-Deprecation-of-TDEA">Update to Current Use and Deprecation of TDEA</a>, NIST, July 2017</li>
+        <li><a href="https://sweet32.info/">Sweet32: Birthday attacks on 64-bit block ciphers</a>, Bhargavan and Leurent, Inria</li>
+        <li><a href="https://www.techtarget.com/cybersecurity/tip/What-is-Triple-DES-and-why-is-it-disallowed">What is Triple DES and why is it disallowed?</a>, TechTarget</li>
+        <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">NIST IR 8547 Final: Post-Quantum Deadlines Become Vendor Requirements</a>, Cloud Security Alliance, October 2026</li>
+      </ul>
+
+      <p class="article-foot"><a href="blog/">&larr; All writing</a></p>
+    </article>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js?v=202612131934"></script>
+  <script src="common.js?v=202612131934"></script>
+  <script>window.SiteUI.init();</script>
+</body>
+</html>
