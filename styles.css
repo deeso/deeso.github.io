@@ -174,7 +174,8 @@ h2 { font-size: 1.6rem; letter-spacing: -.01em; }
 .article-meta { color: var(--muted); font-size: .92rem; margin: 0; }
 .article p, .article li { font-size: 1.06rem; line-height: 1.75; }
 .article h2 { font-size: 1.4rem; margin-top: 2.5rem; }
-.article ul { padding-left: 1.3rem; }
+.article ul, .article ol { padding-left: 1.3rem; }
+.article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--surface); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
 .article li { margin: .4rem 0; }
 .article-foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
