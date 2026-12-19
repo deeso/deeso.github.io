@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>AI Is a Plasticizer — Adam Pridgen</title>
+  <meta name="description" content="AI made our operations roles flexible, the way a plasticizer softens rigid plastic. The principles and platforms that keep that flexibility from leaching out.">
+  <meta name="author" content="Adam Pridgen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Is a Plasticizer">
+  <meta property="og:description" content="AI made our operations roles flexible, the way a plasticizer softens rigid plastic. The principles and platforms that keep that flexibility from leaching out.">
+  <meta property="og:url" content="https://deeso.github.io/blog/ai-is-a-plasticizer.html">
+  <meta property="article:published_time" content="2026-12-19">
+  <link rel="canonical" href="https://deeso.github.io/blog/ai-is-a-plasticizer.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202612142045">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="container article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="blog/">Writing</a></p>
+        <h1>AI Is a Plasticizer</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · 4 min read</p>
+      </header>
+
+      <p>Before I log off for the holidays, I&rsquo;ve been thinking about what the last year did to our operations teams.</p>
+      <p>Across IT, infrastructure, security and GRC, we took on more than our headcount would suggest. We didn&rsquo;t hire our way there. A large part of it came from AI.</p>
+      <p>The best word I have for what AI did is <em>plasticizer</em>. It made rigid roles flexible. That flexibility is a real advantage, but it isn&rsquo;t permanent by default. Whether it lasts depends on the culture you build around it.</p>
+
+      <h2>What a plasticizer does</h2>
+      <p>In polymer chemistry, a plasticizer is an additive that makes a rigid material flexible. It sits between the polymer chains and lets them slide past each other. Rigid PVC is pipe. Add plasticizer and the same material becomes cable insulation, tubing or flooring.</p>
+      <p>The material doesn&rsquo;t change what it is. It changes what it can be shaped into.</p>
+      <p>That&rsquo;s what happened to our roles. People didn&rsquo;t become different engineers. They could stretch into work that used to sit outside their lane.</p>
+
+      <h2>What flexing looked like</h2>
+      <ul>
+        <li><strong>Infrastructure:</strong> An engineer who had never built our networking modules used AI to learn the patterns and draft the code for a new environment. A senior engineer reviewed every change before it merged.</li>
+        <li><strong>Security:</strong> We had no dedicated detection engineer. An infrastructure engineer used AI to learn our logging platform&rsquo;s query language and write a first set of detections for cloud audit logs, then tuned them with the team.</li>
+        <li><strong>GRC:</strong> With compliance as one person&rsquo;s part-time job, AI helped map our controls to evidence that already lived in our repositories and ticket history. Audit prep went from building spreadsheets to reviewing them.</li>
+        <li><strong>IT:</strong> Onboarding and offboarding ran off a manual checklist. One engineer used AI to script account provisioning against our identity provider, so access now follows a role instead of someone&rsquo;s memory.</li>
+      </ul>
+      <p>None of these were moonshots. They were ordinary gaps that would normally have meant a new hire, a contractor or a long wait.</p>
+
+      <h2>What AI didn&rsquo;t do</h2>
+      <p>I don&rsquo;t want to oversell this.</p>
+      <ul>
+        <li><strong>It didn&rsquo;t replace judgment.</strong> Every useful output needed someone who could tell when it was wrong, and sometimes it was confidently wrong. One generated access policy looked clean and passed a quick read, but it granted a wildcard on a resource that should have been scoped. Review caught it, because the change went through a pull request like everything else.</li>
+        <li><strong>It didn&rsquo;t fix weak process.</strong> It made us faster where changes already went through version control and review. Where they didn&rsquo;t, it mostly made us faster at making a mess.</li>
+        <li><strong>It didn&rsquo;t replace experience.</strong> AI shortened the path to a first attempt. It didn&rsquo;t shorten the learning that comes after a failure or a hard win.</li>
+      </ul>
+
+      <h2>What makes the flexibility hold</h2>
+      <p>A plasticizer only helps if the material around it has structure. For us, that structure came from a few principles and the platforms that enforce them.</p>
+      <h3>Principles</h3>
+      <ol>
+        <li><strong>Everything as code.</strong> Infrastructure, services and policy live in source and version control.</li>
+        <li><strong>One path for change.</strong> Every change to infrastructure, services and software goes through the repository, with review.</li>
+        <li><strong>Every actor is attributed.</strong> People, AI agents and automated jobs are tracked the same way. If you can&rsquo;t tell who changed something, you can&rsquo;t trust it.</li>
+        <li><strong>No console changes.</strong> When one is unavoidable, it goes through a ticket so it can be traced and later codified.</li>
+        <li><strong>Own the synthesis.</strong> Use AI to research and to generate, but the team must understand and be able to explain what it ships.</li>
+      </ol>
+      <h3>Platforms</h3>
+      <ul>
+        <li><strong>The repository as the control plane.</strong> Security scanning, dependency tracking and audit hooks run on every change, whoever or whatever wrote it.</li>
+        <li><strong>Pipelines and templates as the mold.</strong> Infrastructure as code turns one person&rsquo;s careful work into something everyone can repeat. A console change is hand sculpting: unique and impossible to reproduce.</li>
+        <li><strong>A shared library of what we learn.</strong> Prompts, runbooks and decision records go into version control, not into someone&rsquo;s private chat history.</li>
+      </ul>
+      <p>The order matters. Principles first, platforms second, tools third. AI speeds up whatever process you already have, so buying tools before setting principles gets you bad results faster.</p>
+
+      <h2>The catch</h2>
+      <p>Plasticizers have a known weakness. They aren&rsquo;t chemically bonded to the polymer, so over time they migrate out. That&rsquo;s why old vinyl cracks.</p>
+      <p>Flexibility you borrow can leach out the same way. If the team can&rsquo;t explain what AI helped it build, the capability was never really the team&rsquo;s. And shortcuts leave byproducts, like unreviewed code, dependencies nobody chose and one-off scripts, whose cost shows up long after the work looked done.</p>
+      <p>Those are the next two posts: how to bond what AI helps a team do into skill the team owns, and how to catch the byproducts before they accumulate.</p>
+
+      <h2>The test</h2>
+      <p>AI let a small team take on work it had no business taking on yet. That&rsquo;s the opportunity. The test is whether the shape holds when the tool isn&rsquo;t in the room.</p>
+      <p>I&rsquo;m about to find out. I&rsquo;ll be offline through the holidays, and the work keeps going without me. If our principles and platforms are doing their job, the team will hold its shape.</p>
+      <p><em>How has AI changed what your team can take on, and what has helped it last?</em></p>
+
+      <p class="article-foot"><a href="blog/">&larr; All writing</a></p>
+
+      <aside class="archive-callout">
+        <div>
+          <p class="archive-callout-title">Looking for older writing?</p>
+          <p>Earlier posts on reverse engineering and parsing tricks, plus past talks from 2014&ndash;2017, are in the blog archive.</p>
+        </div>
+        <a class="btn btn-primary" href="archive/">Browse the archive &rarr;</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js?v=202612142045"></script>
+  <script src="common.js?v=202612142045"></script>
+  <script>window.SiteUI.init();</script>
+</body>
+</html>
