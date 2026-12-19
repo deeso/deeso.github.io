@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "PSA: Your GitHub Actions Logs Are a Target",
+      url: "blog/github-actions-logs-are-a-target.html",
+      date: "2026-12-19",
+      readTime: "9 min read",
+      summary: "Workflow logs and artifacts are attack surface. Pin actions, review what they print, sweep for leaked secrets, collect every org\u2019s logs and alert on who pulls them."
+    },
+    {
       title: "The Diagnosis Is In: Why Post-Quantum Migration Can\u2019t Wait for the Quantum Computer",
       url: "blog/post-quantum-diagnosis.html",
       date: "2026-12-14",
