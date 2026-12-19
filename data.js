@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "AI Is a Plasticizer",
+      url: "blog/ai-is-a-plasticizer.html",
+      date: "2026-12-19",
+      readTime: "4 min read",
+      summary: "AI made our operations roles flexible. Why that flexibility can leach out, and the principles and platforms that make it last."
+    },
+    {
       title: "SEV0 to SEV3: A Practical Incident Severity Scale",
       url: "blog/incident-severity-levels.html",
       date: "2026-12-19",
