@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>AI-Assisted Incident Response: Beginning, Middle and End — Adam Pridgen</title>
+  <meta name="description" content="AI swarms move faster than human ticket queues. What AI and humans should each own at the start, middle and end of an IR engagement, plus remediation checklists, post-response threat modeling, prompts and model picks.">
+  <meta name="author" content="Adam Pridgen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI-Assisted Incident Response: Beginning, Middle and End">
+  <meta property="og:description" content="AI swarms move faster than human ticket queues. What AI and humans should each own at the start, middle and end of an IR engagement, plus remediation checklists, post-response threat modeling, prompts and model picks.">
+  <meta property="og:url" content="https://deeso.github.io/blog/ai-assisted-incident-response.html">
+  <meta property="article:published_time" content="2026-12-19">
+  <link rel="canonical" href="https://deeso.github.io/blog/ai-assisted-incident-response.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202612142045">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="container article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="blog/">Writing</a></p>
+        <h1>AI-Assisted Incident Response: Beginning, Middle and End</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · 13 min read</p>
+      </header>
+
+      <p>When the attacker is a swarm of agents, the only response that keeps pace is one where AI does the bookkeeping and humans make the calls. Autonomous offensive tooling can enumerate, phish, pivot and re-establish persistence faster than a human team can open tickets about it. The bottleneck in most incidents isn&rsquo;t detection. It&rsquo;s the grind of tracking hundreds of findings, owners and half-finished remediations until every loop is closed.</p>
+      <p>This post walks through an incident response (IR) engagement in three phases: the beginning, the middle and the end. For each phase it covers what humans must own, what AI should take off their plate, and what &ldquo;done&rdquo; looks like. Then it covers the work most teams skip: a post-response threat model and a fresh attack surface enumeration. It closes with copy-ready prompts, model recommendations and the preconditions that decide whether any of this works.</p>
+      <p>One rule runs through all of it: <strong>AI proposes, humans dispose.</strong> The model drafts, correlates, summarizes and nags. A named human approves containment actions, signs off on remediation and owns the decision to close.</p>
+
+      <h2>The beginning: triage, scope and the case file</h2>
+      <p>The first hours decide whether the rest of the engagement is orderly or chaotic, and the deciding factor is whether there is one structured case file from minute one. Every later AI capability (loop-closing, owner tagging, checklists) depends on that record existing.</p>
+      <h3>What humans own</h3>
+      <ul>
+        <li>Declaring the incident, its severity and the incident commander (IC).</li>
+        <li>Approving containment actions that touch production: isolating hosts, disabling accounts, revoking tokens, blocking egress.</li>
+        <li>Deciding legal, regulatory and customer notification clocks.</li>
+        <li>Setting the rules for what data the AI may read and where its output is stored.</li>
+      </ul>
+      <h3>What AI should do</h3>
+      <ul>
+        <li><strong>Build the case file.</strong> Open a single structured record: timeline, affected assets, indicators of compromise (IOCs), hypotheses, decisions, actions and owners. Every later step writes to it.</li>
+        <li><strong>Ingest and normalize the first evidence.</strong> Alerts, EDR detections, identity provider sign-in logs, cloud audit logs and the reporter&rsquo;s description, parsed into timeline entries with source and timestamp.</li>
+        <li><strong>Propose an initial scope.</strong> Which identities, hosts, workloads and SaaS tenants are plausibly touched, ranked by confidence, with the evidence for each.</li>
+        <li><strong>Draft hypotheses, not conclusions.</strong> &ldquo;Initial access likely via a stolen OAuth token for the CI service account,&rdquo; with what would confirm or refute it.</li>
+        <li><strong>Draft the first comms.</strong> An executive summary, a stakeholder update and a holding statement for the IC to edit.</li>
+        <li><strong>Map to frameworks.</strong> Tag observed behavior to MITRE ATT&amp;CK techniques so responders share a vocabulary.</li>
+      </ul>
+      <h3>Exit criteria for the beginning</h3>
+      <ul class="checklist">
+        <li>Incident declared with severity, IC and a comms cadence.</li>
+        <li>Case file exists and every responder writes to it.</li>
+        <li>Initial scope documented with confidence levels.</li>
+        <li>First containment actions approved, executed and logged with an owner.</li>
+        <li>Evidence preservation started (memory, disk, logs) before anything is rebuilt.</li>
+        <li>Notification clocks identified, with the deadline dates written down.</li>
+      </ul>
+
+      <h2>The middle: investigate, contain and keep the threads straight</h2>
+      <p>The middle of an engagement is where loops get opened faster than they get closed, so AI&rsquo;s main job here is to be the team&rsquo;s memory. Investigators chase leads in parallel, containment and eradication overlap, and every finding spawns a task. Without a system, the task list lives in chat scrollback.</p>
+      <h3>What humans own</h3>
+      <ul>
+        <li>Choosing which leads to chase and which to park.</li>
+        <li>Approving eradication: credential resets at scale, rebuilds, key rotation, removing persistence.</li>
+        <li>Judging attacker intent and whether the actor is still active.</li>
+        <li>Calling the shift from containment to recovery.</li>
+      </ul>
+      <h3>What AI should do</h3>
+      <ul>
+        <li><strong>Correlate across sources.</strong> Join identity, endpoint, network and cloud events into one timeline. Flag gaps, such as &ldquo;no logs for host X between 02:00 and 05:00.&rdquo;</li>
+        <li><strong>Extract tasks from conversation.</strong> Read the war-room channel and meeting notes, then turn &ldquo;someone should check the backup server&rdquo; into a task with a proposed owner and due time.</li>
+        <li><strong>Track blast radius as it grows.</strong> When a new compromised credential appears, list everything that credential could reach and add those assets to scope.</li>
+        <li><strong>Hunt at machine speed.</strong> Generate detection queries for each new IOC or technique across the SIEM and EDR, run them where permitted, and summarize hits.</li>
+        <li><strong>Run the status cadence.</strong> Draft the hourly or per-shift update from the case file: what changed, what is blocked, what decisions are needed.</li>
+        <li><strong>Hand off between shifts.</strong> Produce a handoff brief so the next shift doesn&rsquo;t re-derive state.</li>
+      </ul>
+      <p><strong>Watch for swarm behavior.</strong> AI-driven attackers often show many low-and-slow footholds rather than one loud intrusion. Ask the model to cluster activity by tooling, infrastructure and timing, so separate footholds aren&rsquo;t treated as separate incidents.</p>
+      <h3>Exit criteria for the middle</h3>
+      <ul class="checklist">
+        <li>Root cause and initial access vector confirmed, or explicitly marked unknown with the reason.</li>
+        <li>Every known foothold contained and every persistence mechanism removed.</li>
+        <li>Compromised credentials, tokens and keys rotated.</li>
+        <li>No new attacker activity for an agreed observation window.</li>
+        <li>Every task in the case file has an owner and a status.</li>
+      </ul>
+
+      <h2>The end: remediation checklists and closing every loop</h2>
+      <p>The end of an IR engagement is where most of them quietly fail: the attacker is out, adrenaline drops, and a long tail of remediation items drifts for months. This is where AI earns the most, because closing loops is tedious, repetitive and easy to verify.</p>
+      <h3>Let AI find the outstanding threads</h3>
+      <p>Point the model at the full case file, the war-room channel, ticket history and meeting notes. Ask it to produce a reconciled list of every open item, including the ones nobody ticketed. It should flag:</p>
+      <ul>
+        <li><strong>Orphans:</strong> tasks mentioned in chat that never became tickets.</li>
+        <li><strong>Unowned items:</strong> tickets with no assignee, or an assignee who has left the response.</li>
+        <li><strong>Stale items:</strong> no update in an agreed window, such as 72 hours.</li>
+        <li><strong>Claimed but unverified:</strong> marked done with no evidence attached, such as a ticket that says &ldquo;rotated&rdquo; with no rotation log.</li>
+        <li><strong>Contradictions:</strong> the timeline says a host was rebuilt, but the asset inventory says it still runs the old image.</li>
+        <li><strong>Dependencies:</strong> item B can&rsquo;t close until item A ships, so A&rsquo;s delay is B&rsquo;s delay.</li>
+      </ul>
+      <h3>Let AI tag owners and drive completion</h3>
+      <ul>
+        <li><strong>Propose an owner for each item</strong> from the asset inventory, CODEOWNERS files, on-call rotations and who touched the system last. A human lead confirms the assignment.</li>
+        <li><strong>Write the ask for the owner.</strong> Each owner gets a short, specific message: what to do, why, the evidence, the deadline and what proof closes it.</li>
+        <li><strong>Chase on a cadence.</strong> A daily digest per owner and a weekly roll-up for leadership, both generated from the tracker, not from memory.</li>
+        <li><strong>Verify before closing.</strong> For each &ldquo;done,&rdquo; the model checks the attached evidence against the closure criteria and either accepts it or returns it with what&rsquo;s missing. A human signs off on the final close.</li>
+        <li><strong>Escalate by rule.</strong> Items past due by an agreed margin go to the owner&rsquo;s manager automatically, with the context already written.</li>
+      </ul>
+      <h3>Remediation checklist</h3>
+      <p>Use this as the closing template. The model&rsquo;s job is to keep every line&rsquo;s owner, evidence and status current.</p>
+      <p><strong>Identity and access</strong></p>
+      <ul class="checklist">
+        <li>All credentials, API keys, OAuth tokens and session cookies tied to the incident rotated or revoked.</li>
+        <li>Service accounts reviewed for excess permissions; unused ones disabled.</li>
+        <li>MFA enforced on every account in scope, with phishing-resistant factors for admins.</li>
+        <li>Third-party app grants and OAuth consents audited and pruned.</li>
+      </ul>
+      <p><strong>Endpoints and workloads</strong></p>
+      <ul class="checklist">
+        <li>Affected hosts rebuilt from known-good images, not cleaned in place.</li>
+        <li>Persistence mechanisms (scheduled tasks, startup items, cron, web shells, implanted SSH keys) confirmed removed fleet-wide.</li>
+        <li>EDR coverage confirmed on every asset in scope.</li>
+      </ul>
+      <p><strong>Cloud and infrastructure</strong></p>
+      <ul class="checklist">
+        <li>IAM roles, trust policies and cross-account access reviewed.</li>
+        <li>Unrecognized resources (instances, functions, storage, keys) identified and removed.</li>
+        <li>Network egress rules tightened where the attacker exfiltrated or called home.</li>
+      </ul>
+      <p><strong>Code and supply chain</strong></p>
+      <ul class="checklist">
+        <li>CI/CD secrets rotated and pipeline permissions reduced.</li>
+        <li>Recent commits, packages and build artifacts checked for tampering.</li>
+        <li>Dependency and container image provenance verified.</li>
+      </ul>
+      <p><strong>Detection and logging</strong></p>
+      <ul class="checklist">
+        <li>Detections written for every technique observed, and tested against replayed incident data.</li>
+        <li>Logging gaps found during the investigation closed, with retention confirmed.</li>
+        <li>IOCs added to blocklists and shared with intel partners where appropriate.</li>
+      </ul>
+      <p><strong>Governance and communication</strong></p>
+      <ul class="checklist">
+        <li>Regulatory and customer notifications sent and recorded.</li>
+        <li>Post-incident review held, blameless, with action items in the tracker.</li>
+        <li>Every action item has an owner, a due date and closure criteria.</li>
+        <li>Case file archived with the final timeline, decisions and evidence.</li>
+      </ul>
+
+      <h2>After the response: threat model and attack surface</h2>
+      <p>An incident is the most accurate threat intelligence you will ever get about your own environment, so the engagement isn&rsquo;t over until it updates your threat model and your map of what is exposed. Teams that skip this step remediate the specific path the attacker used and leave the neighboring paths open. A swarm will find those next.</p>
+      <h3>Post-response threat model</h3>
+      <p>Rebuild the threat model from the incident&rsquo;s evidence, not from last year&rsquo;s diagram.</p>
+      <ol>
+        <li><strong>Reconstruct the kill chain.</strong> From the final timeline, list each step the attacker took, the technique, the asset and the control that should have stopped it.</li>
+        <li><strong>Name the failed assumptions.</strong> For every step that succeeded, write down the assumption it broke, such as &ldquo;CI tokens are short-lived&rdquo; or &ldquo;contractors can&rsquo;t reach production.&rdquo;</li>
+        <li><strong>Generalize from path to class.</strong> If a stolen CI token worked, which other long-lived machine credentials exist? If one SaaS admin lacked MFA, how many others do?</li>
+        <li><strong>Re-rank threats.</strong> Use STRIDE or ATT&amp;CK coverage to score each threat class by likelihood (now evidence-based) and impact.</li>
+        <li><strong>Model the adaptive attacker.</strong> Assume an AI-driven adversary that retries at scale. Ask which controls rely on the attacker giving up, such as rate limits, lockouts and obscurity, and which hold under unlimited attempts.</li>
+        <li><strong>Turn findings into backlog items</strong> with owners, feeding the same tracker the remediation checklist uses.</li>
+      </ol>
+      <h3>Attack surface enumeration</h3>
+      <p>Re-enumerate from the outside in and the inside out, because the incident has shown your inventory was incomplete somewhere.</p>
+      <ul>
+        <li><strong>External:</strong> domains, subdomains, certificates (via certificate transparency logs), exposed IPs and ports, public cloud storage, exposed APIs and login portals.</li>
+        <li><strong>Identity:</strong> every human and machine identity, its privileges, its authentication strength and its last use. Include OAuth apps, service principals, API keys and AI agent credentials.</li>
+        <li><strong>SaaS and third parties:</strong> connected apps, vendor access paths, shared tenants and integrations that can read or write your data.</li>
+        <li><strong>Code and pipelines:</strong> repositories, CI/CD runners, build secrets, package registries and who can merge to deploy branches.</li>
+        <li><strong>AI systems:</strong> agents, MCP servers, plugins and tools your own teams run, with what each can read, write and call. These are new attack surface, and they are often missing from inventories.</li>
+        <li><strong>Internal reachability:</strong> what a compromised workstation or service account can reach in one and two hops.</li>
+      </ul>
+      <p>Have the model diff the new enumeration against the pre-incident inventory. The differences are your shadow IT, your drift and usually your next incident.</p>
+
+      <h2>Follow-up prompts to drive the process</h2>
+      <p>These prompts assume the model has read access to the case file, tracker and war-room history. Replace the bracketed parts. Each asks for structured output so the result can go straight into the tracker.</p>
+      <h3>Find outstanding threads</h3>
+<pre><code>You are the incident scribe for [INCIDENT ID]. Read the case file, the ticket export and the war-room transcript.
+List every open item, including ones discussed but never ticketed.
+For each item return: id, description, source (ticket or message link), current owner, last update, status,
+and a flag from {orphan, unowned, stale &gt;72h, done-without-evidence, contradicts-timeline, blocked}.
+Sort by risk to the business, highest first. Do not invent items; quote the source for each.</code></pre>
+      <h3>Tag owners</h3>
+<pre><code>For each unowned item below, propose an owner using the asset inventory, CODEOWNERS and the on-call schedule.
+Return: item id, proposed owner, the evidence for that choice, and a confidence of high, medium or low.
+Mark low-confidence assignments for the incident lead to confirm. Never assign to someone not in the provided directory.</code></pre>
+      <h3>Write the ask for each owner</h3>
+<pre><code>Draft a short message to each owner covering their open items: what to do, why it matters (one sentence of evidence),
+the due date, and exactly what proof will close it. Keep each under 120 words. Plain language, no blame.</code></pre>
+      <h3>Verify closures</h3>
+<pre><code>For each item marked done, compare the attached evidence to the closure criteria.
+Return: accept, or return-to-owner with the specific missing proof. Treat a claim with no artifact as not done.</code></pre>
+      <h3>Daily drive-to-close digest</h3>
+<pre><code>Produce today's remediation digest: items closed since yesterday, items due in the next 48 hours,
+overdue items with owner and days late, newly blocked items, and decisions needed from leadership.
+End with the single item whose delay creates the most risk, and why.</code></pre>
+      <h3>Post-response threat model</h3>
+<pre><code>From the final timeline, reconstruct the kill chain as a table: step, ATT&amp;CK technique, asset, control that should have
+stopped it, why it did not. Then list the assumptions each successful step broke. For each, generalize to the class of
+weakness and list other places in the environment where the same weakness likely exists. Assume an AI-driven attacker
+that retries at scale, and identify controls that only work if the attacker gives up.</code></pre>
+      <h3>Attack surface diff</h3>
+<pre><code>Compare the pre-incident asset and identity inventory with the new enumeration attached.
+List everything new, missing or changed: external hosts, identities and their privileges, OAuth apps, CI/CD secrets,
+and AI agents or MCP servers with their tool permissions. For each difference, state whether it is expected,
+suspicious or unknown, and propose an owner to confirm.</code></pre>
+      <h3>Close the engagement</h3>
+<pre><code>Check the case against these exit criteria: [PASTE CHECKLIST]. For each criterion return met, not met or partially met,
+with the evidence. List what blocks closure and who owns each blocker. Do not recommend closing while any item is unmet.</code></pre>
+
+      <h2>Which models to use, and what must be true first</h2>
+      <p>Match the model to the job: a frontier reasoning model for investigation and threat modeling, a fast mid-tier model for the daily drive-to-close loop, and a small model for high-volume extraction. Model choice matters less than the preconditions below. A top model with no access to the case file is still guessing.</p>
+      <h3>Recommended models (as of December 2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>IR job</th><th>Model</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Investigation, timeline correlation, root cause, threat modeling</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude Opus 5.5</a>, or Claude Fable 5.2 for the hardest long-horizon analysis</td><td>Long-running agentic reasoning over large evidence sets; a 1M-token context holds a full case file and timeline</td></tr>
+            <tr><td>Daily digests, owner asks, closure verification, shift handoffs</td><td>Claude Sonnet 5.5</td><td>Strong reasoning at lower cost and latency for tasks that run many times a day</td></tr>
+            <tr><td>Alert triage, IOC extraction, log parsing, tagging tasks from chat</td><td>Claude Haiku 5.5</td><td>Built for high-volume classification, extraction and routing</td></tr>
+            <tr><td>Air-gapped or data-sovereign environments</td><td>Open-weight security models such as Cisco&rsquo;s Foundation-Sec-8B-Reasoning or Qwen3.5, run locally</td><td>Evidence never leaves your network; expect weaker long-horizon reasoning, so keep humans closer to the loop</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If your SIEM or SOAR vendor ships its own assistant, check which model it runs and what it can see before you rely on it. Benchmarks such as <a href="https://www.elastic.co/security-labs/llm-benchmarking-agentic-soc">Elastic&rsquo;s agentic SOC evaluation</a> and <a href="https://www.sophos.com/en-us/blog/benchmarking-the-security-capabilities-of-large-language-models">Sophos&rsquo;s security capability tests</a> are a useful starting point, but test on replayed data from your own past incidents.</p>
+      <h3>Preconditions for success</h3>
+      <ol>
+        <li><strong>One structured case file.</strong> A single source of truth for timeline, assets, tasks, owners and decisions. AI can&rsquo;t close loops that live only in people&rsquo;s heads.</li>
+        <li><strong>Read access to the evidence.</strong> Connectors or exports for the SIEM, EDR, identity provider, cloud audit logs, ticketing system and chat. Read-only by default.</li>
+        <li><strong>An authoritative ownership map.</strong> Asset inventory, CODEOWNERS, service catalog and on-call schedules. Owner tagging is only as good as this data.</li>
+        <li><strong>Written closure criteria.</strong> For each remediation type, define what proof closes it. Without criteria, &ldquo;verify before closing&rdquo; has nothing to verify against.</li>
+        <li><strong>Human approval gates.</strong> Any action that changes production, disables accounts or notifies outside parties requires a named human&rsquo;s approval. Log every AI suggestion and every human decision.</li>
+        <li><strong>Data handling rules.</strong> Decide in advance which models may see incident data, where prompts and outputs are retained, and how privileged legal communications are excluded.</li>
+        <li><strong>Hardened AI tooling.</strong> Your own agents and MCP servers are attack surface. Scope their credentials narrowly, treat content they read (logs, emails, tickets) as untrusted input that may carry prompt injection, and monitor what they call.</li>
+        <li><strong>Rehearsal.</strong> Run the workflow in a tabletop or on a past incident before the real one. Tune prompts and closure criteria there, not mid-crisis.</li>
+      </ol>
+
+      <h2>Closing the loop</h2>
+      <p>Against an AI swarm, the team that wins is the one that never loses track of an open thread. Give AI the case file, the ownership map and clear closure criteria, and it will find the orphans, tag the owners, chase the deadlines and check the proof. Keep humans on the decisions that matter: containment, eradication, notification and the final call to close. Then use what the attacker taught you to rebuild the threat model and re-map the attack surface, because the next swarm is already enumerating it.</p>
+
+      <p class="article-foot"><a href="blog/">&larr; All writing</a></p>
+
+      <aside class="archive-callout">
+        <div>
+          <p class="archive-callout-title">Looking for older writing?</p>
+          <p>Earlier posts on reverse engineering and parsing tricks, plus past talks from 2014&ndash;2017, are in the blog archive.</p>
+        </div>
+        <a class="btn btn-primary" href="archive/">Browse the archive &rarr;</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js?v=202612142045"></script>
+  <script src="common.js?v=202612142045"></script>
+  <script>window.SiteUI.init();</script>
+</body>
+</html>

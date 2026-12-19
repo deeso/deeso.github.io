@@ -177,6 +177,12 @@ h2 { font-size: 1.6rem; letter-spacing: -.01em; }
 .article ul, .article ol { padding-left: 1.3rem; }
 .article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--surface); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
 .article li { margin: .4rem 0; }
+.article h3 { font-size: 1.12rem; margin-top: 1.8rem; }
+.article pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 1rem 0 1.5rem; }
+.article pre code { background: none; padding: 0; font-size: .85rem; line-height: 1.6; overflow-wrap: normal; white-space: pre; }
+.article ul.checklist { list-style: none; padding-left: 0; }
+.article ul.checklist li { position: relative; padding-left: 1.8rem; }
+.article ul.checklist li::before { content: ""; position: absolute; left: 0; top: .45em; width: .95em; height: .95em; border: 1.5px solid var(--muted); border-radius: 3px; }
 .article-foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
 .article table { width: 100%; border-collapse: collapse; font-size: .95rem; }
