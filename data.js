@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "AI-Assisted Incident Response: Beginning, Middle and End",
+      url: "blog/ai-assisted-incident-response.html",
+      date: "2026-12-19",
+      readTime: "13 min read",
+      summary: "AI swarms outpace human ticket queues. What AI and humans each own across an IR engagement, how AI closes loops and tags owners, post-response threat modeling, prompts and model picks."
+    },
+    {
       title: "AI Is a Plasticizer",
       url: "blog/ai-is-a-plasticizer.html",
       date: "2026-12-19",
