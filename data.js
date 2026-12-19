@@ -17,6 +17,13 @@ window.SITE = {
   // Writing (blog/). Each post is a page in blog/; newest shows first.
   posts: [
     {
+      title: "SEV0 to SEV3: A Practical Incident Severity Scale",
+      url: "blog/incident-severity-levels.html",
+      date: "2026-12-19",
+      readTime: "6 min read",
+      summary: "A four-level severity scale defined across security, infrastructure, reliability and financial impact. The highest lens wins, and here is how to tailor it."
+    },
+    {
       title: "PSA: Your GitHub Actions Logs Are a Target",
       url: "blog/github-actions-logs-are-a-target.html",
       date: "2026-12-19",

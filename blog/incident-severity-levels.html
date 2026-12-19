@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>SEV0 to SEV3: A Practical Incident Severity Scale — Adam Pridgen</title>
+  <meta name="description" content="A four-level incident severity scale defined across security, infrastructure, reliability and financial impact, with guidance on tailoring it to your team.">
+  <meta name="author" content="Adam Pridgen">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SEV0 to SEV3: A Practical Incident Severity Scale">
+  <meta property="og:description" content="A four-level incident severity scale defined across security, infrastructure, reliability and financial impact, with guidance on tailoring it to your team.">
+  <meta property="og:url" content="https://deeso.github.io/blog/incident-severity-levels.html">
+  <meta property="article:published_time" content="2026-12-19">
+  <link rel="canonical" href="https://deeso.github.io/blog/incident-severity-levels.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=202612142045">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand" id="brand"></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="container article">
+      <header class="article-head">
+        <p class="eyebrow"><a href="blog/">Writing</a></p>
+        <h1>SEV0 to SEV3: A Practical Incident Severity Scale</h1>
+        <p class="article-meta"><time datetime="2026-12-19">December 19, 2026</time> · 6 min read</p>
+      </header>
+
+      <p>Every incident starts with the same argument: how bad is this? If the answer depends on who is on call, you get slow escalations for real emergencies and 2 a.m. pages for things that could have waited until Monday. A shared severity scale settles the argument before the incident starts.</p>
+      <p>This is the scale I use. It has four levels, SEV0 through SEV3, and each level is defined across four lenses: security, infrastructure, reliability and financial. The thresholds are examples. Tune them to your size, your architecture and your contracts, but keep the structure.</p>
+
+      <h2>Why four lenses</h2>
+      <p>Most severity scales are written by one team and only describe that team&rsquo;s incidents. An SRE scale talks about error rates. A security scale talks about data exposure. Then a leaked cloud key runs up a five-figure bill overnight and nobody knows which scale applies.</p>
+      <p>Defining every level across four lenses fixes that:</p>
+      <ul>
+        <li><strong>Security:</strong> what was accessed, stolen, exposed or disrupted.</li>
+        <li><strong>Infrastructure:</strong> what you have lost control of, and how much redundancy is left.</li>
+        <li><strong>Reliability:</strong> what customers can and can&rsquo;t do, and for how long.</li>
+        <li><strong>Financial:</strong> what it costs, including spend you didn&rsquo;t plan for.</li>
+      </ul>
+      <p>The rule is simple: <strong>the highest lens wins.</strong> An incident that is SEV3 for reliability but SEV1 for security is a SEV1.</p>
+
+      <h2>The scale at a glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Level</th><th>Impact</th><th>In one line</th><th>Who knows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SEV0</td><td>Critical</td><td>Company-wide outage, confirmed large-scale breach, or loss of control of core infrastructure</td><td>Executives, who make a public statement</td></tr>
+            <tr><td>SEV1</td><td>High</td><td>Core product down or badly degraded, confidential data compromised, or a critical system with no redundancy left</td><td>Executives are notified</td></tr>
+            <tr><td>SEV2</td><td>Moderate</td><td>Partial degradation with a workaround, lost redundancy, or delayed critical operations</td><td>Owning teams and leadership</td></tr>
+            <tr><td>SEV3</td><td>Low</td><td>Isolated, contained or internal only, with no meaningful customer impact</td><td>Owning team</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>SEV0: Critical</h2>
+      <p>The impact is catastrophic: a company-wide outage, a confirmed large-scale data breach, or loss of control of core infrastructure. Executive leadership makes a public statement, unless law enforcement asks you to hold it.</p>
+      <ul>
+        <li><strong>Security:</strong> All network services are shut down. Proprietary or confidential information is compromised and published somewhere public. A significant portion of customer data is confirmed accessed, leaked or stolen.</li>
+        <li><strong>Infrastructure:</strong> You lose control of a production cloud account, a container orchestration cluster, a DNS zone, your CDN or WAF, or your identity provider. A full-region or multi-region outage has no failover. Primary data stores and their backups are both unavailable.</li>
+        <li><strong>Reliability:</strong> The core product (your apps and public APIs) is unavailable to all users for more than 15 minutes. Customer data is permanently lost. There is no known recovery path.</li>
+        <li><strong>Financial:</strong> $1M or more in total estimated cost, or $100K or more per day in unplanned spend from abuse, runaway jobs or leaked keys. A top customer leaves or gives written notice of termination. Regulatory action, or breach notification at scale, is required.</li>
+      </ul>
+
+      <h2>SEV1: High</h2>
+      <p>The impact is severe: the core product is down or badly degraded, confidential data is compromised, or a critical system is running with no redundancy. Executive leadership has been notified.</p>
+      <ul>
+        <li><strong>Security:</strong> Services or core business functions are disrupted. Proprietary or confidential information is compromised. Some customer data may have been accessed. Production credentials or secrets are confirmed stolen. Malware has spread to 1% or more of employees, or has taken some services or infrastructure offline.</li>
+        <li><strong>Infrastructure:</strong> A critical production component is down or has no redundancy left, such as the primary database, the cluster control plane, the edge or CDN, authentication, or a critical third-party provider with no fallback. Production backups have failed for more than 24 hours. Production logging, monitoring or alerting has been down for more than an hour.</li>
+        <li><strong>Reliability:</strong> The core product is unavailable, or its error rate is above 25%, for more than 15 minutes. A critical function is down for all users, such as search, sign-in, API authentication, billing or your product&rsquo;s primary workflow. A major customer has been down for more than an hour, or a contractual SLA is breached. Customer data is restored from backup with some loss inside your recovery point objective (RPO).</li>
+        <li><strong>Financial:</strong> $100K to $1M in total estimated cost, or $10K to $100K per day in unplanned spend. SLA credits are owed to a major customer. A payment or billing failure is blocking revenue.</li>
+      </ul>
+
+      <h2>SEV2: Moderate</h2>
+      <p>The impact is significant: partial degradation with a workaround, lost redundancy, or delayed critical operations.</p>
+      <ul>
+        <li><strong>Security:</strong> Your ability to deliver services or run the business is delayed or limited. Delivery of critical email or data transfers is delayed. A non-production environment is compromised, with no path to production data or credentials.</li>
+        <li><strong>Infrastructure:</strong> Redundancy is lost but failover is working, such as one availability zone, one replica, or one vendor with its fallback active. CI/CD or deploys are blocked for more than 4 hours. A production certificate or domain expires within 7 days. Capacity has stayed above 85% with no headroom.</li>
+        <li><strong>Reliability:</strong> The error rate is 5 to 25%, or p95 latency is more than double the baseline, for more than 30 minutes. A non-critical feature is down. One customer or one region is affected and a workaround exists.</li>
+        <li><strong>Financial:</strong> $10K to $100K in total estimated cost, or $1K to $10K per day in unplanned spend. Billing errors need customer corrections.</li>
+      </ul>
+
+      <h2>SEV3: Low</h2>
+      <p>The impact is minimal: isolated, contained or internal only, with no meaningful customer impact.</p>
+      <ul>
+        <li><strong>Security:</strong> Email spam, an isolated malware infection, or a blocked attempt with no impact.</li>
+        <li><strong>Infrastructure:</strong> A single node or container fails and recovers on its own. A non-production environment is down. Planned maintenance runs over with no customer impact.</li>
+        <li><strong>Reliability:</strong> The error rate is under 5%, or brief blips recover on their own. The issue is cosmetic or affects internal tools only. There is no SLA impact.</li>
+        <li><strong>Financial:</strong> Under $10K in total estimated cost, or under $1K per day in unplanned spend. The cost is internal only.</li>
+      </ul>
+
+      <h2>Making it work in practice</h2>
+      <ul>
+        <li><strong>Declare high, then downgrade.</strong> Early in an incident you rarely know the full impact. Over-declaring costs a few people an hour. Under-declaring costs you the hour that mattered.</li>
+        <li><strong>Assign severity from impact, not cause.</strong> &ldquo;It was just a config change&rdquo; doesn&rsquo;t make a 30-minute global outage less severe.</li>
+        <li><strong>Count unplanned spend as an incident.</strong> Leaked keys and runaway jobs cost real money by the hour, and with cloud and usage-based APIs that money goes fast. Put spend alerts on the same paging path as error rates.</li>
+        <li><strong>Treat lost visibility as an outage.</strong> If your monitoring or logging is down, you can&rsquo;t see the next incident. That is why an hour without alerting is a SEV1.</li>
+        <li><strong>Scale the dollar figures to your company.</strong> The thresholds above suit a mid-sized company. A startup might divide them by ten. A large enterprise might multiply them. What matters is that everyone uses the same numbers.</li>
+        <li><strong>Tie each level to a response.</strong> A severity only works if it changes what happens next: who gets paged, how often you post updates, who owns customer and executive communication, and whether a postmortem is required. Write that down next to the scale.</li>
+        <li><strong>Review it after real incidents.</strong> If a postmortem shows the scale put an incident at the wrong level, fix the scale, not just the incident.</li>
+      </ul>
+      <p>A severity scale isn&rsquo;t paperwork. It is a decision you make once, calmly, so nobody has to make it under pressure at 2 a.m.</p>
+
+      <p class="article-foot"><a href="blog/">&larr; All writing</a></p>
+
+      <aside class="archive-callout">
+        <div>
+          <p class="archive-callout-title">Looking for older writing?</p>
+          <p>Earlier posts on reverse engineering and parsing tricks, plus past talks from 2014&ndash;2017, are in the blog archive.</p>
+        </div>
+        <a class="btn btn-primary" href="archive/">Browse the archive &rarr;</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js?v=202612142045"></script>
+  <script src="common.js?v=202612142045"></script>
+  <script>window.SiteUI.init();</script>
+</body>
+</html>
